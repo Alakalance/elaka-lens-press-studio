@@ -30,6 +30,7 @@ import {
   type RenderContext,
 } from './canvasDrawParts';
 import type { ProTemplateResult } from './canvasTemplatesProA';
+import { renderRedo3 } from './canvasRedo3';
 import type { InfoRowItem } from '../types/studio';
 
 function drawCircularOrShapedPhoto(
@@ -133,6 +134,10 @@ export function renderNewsroomEngine(
       seamY: null,
     };
   }
+
+  // Redo batch 3 bespoke layouts (keyed on exact designVariant).
+  const redo3 = renderRedo3(ctx, rc);
+  if (redo3) return redo3;
 
   const showHeader = isChromeLayerActive(s, 'chromeHeader');
   const showFrame = isChromeLayerActive(s, 'chromeFrame');

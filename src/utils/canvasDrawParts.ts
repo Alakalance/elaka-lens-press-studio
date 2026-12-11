@@ -116,7 +116,8 @@ export type PlaceholderScene =
   | 'crowd'
   | 'hills'
   | 'campus'
-  | 'portrait';
+  | 'portrait'
+  | 'storm';
 
 /**
  * Deterministic placeholder scenes. Every card used to show the same fake
@@ -544,6 +545,62 @@ function drawPlaceholderScene(
     };
     tree(x + w * 0.1, y + h * 0.52, Math.min(w, h) * 0.13, '#4E6844');
     tree(x + w * 0.9, y + h * 0.48, Math.min(w, h) * 0.15, '#42593A');
+    return;
+  }
+
+  if (scene === 'storm') {
+    // Monsoon storm sky: bruised clouds, rain streaks, wet rooftops below.
+    skyGrad([[0, '#16283E'], [0.42, '#2E4A66'], [0.74, '#5E7E96'], [1, '#22384E']]);
+    const cloud = (cx: number, cy: number, cw: number, col: string) => {
+      ctx.fillStyle = col;
+      [[0, 0, 0.5], [-0.32, 0.12, 0.36], [0.32, 0.1, 0.4], [-0.14, -0.16, 0.34], [0.16, -0.14, 0.3]].forEach(
+        ([ox, oy, orr]) => {
+          ctx.beginPath();
+          ctx.ellipse(cx + ox * cw, cy + oy * cw * 0.5, orr * cw, orr * cw * 0.52, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      );
+    };
+    cloud(x + w * 0.26, y + h * 0.16, w * 0.62, '#22364E');
+    cloud(x + w * 0.74, y + h * 0.1, w * 0.7, '#1A2C42');
+    cloud(x + w * 0.5, y + h * 0.3, w * 0.8, '#2C435F');
+    cloud(x + w * 0.14, y + h * 0.42, w * 0.5, 'rgba(70,98,128,0.85)');
+    cloud(x + w * 0.88, y + h * 0.4, w * 0.52, 'rgba(62,90,120,0.85)');
+    // Rain streaks (fixed pseudo-random pattern)
+    ctx.strokeStyle = 'rgba(210,230,248,0.5)';
+    ctx.lineWidth = Math.max(1.6, w * 0.0028);
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 90; i++) {
+      const rx = x + ((i * 137) % 100) / 100 * w;
+      const ry = y + ((i * 89) % 78) / 100 * h;
+      const len = h * (0.035 + ((i * 31) % 4) * 0.012);
+      ctx.beginPath();
+      ctx.moveTo(rx, ry);
+      ctx.lineTo(rx - len * 0.32, ry + len);
+      ctx.stroke();
+    }
+    // Wet rooftops + lit windows along the bottom
+    const roofY = y + h * 0.86;
+    ctx.fillStyle = '#101E2E';
+    [[0.02, 0.16, 0.2], [0.24, 0.1, 0.18], [0.44, 0.19, 0.22], [0.68, 0.12, 0.17], [0.87, 0.15, 0.2]].forEach(
+      ([fx, fh, fw], bi) => {
+        ctx.fillRect(x + w * fx, roofY - h * fh, w * fw, h * fh + h * 0.2);
+        for (let r = 0; r < 3; r++)
+          for (let c = 0; c < 3; c++) {
+            if (((bi + 1) * (r + 2) * (c + 3)) % 5 < 2) continue;
+            ctx.fillStyle = 'rgba(255,214,140,0.92)';
+            ctx.fillRect(
+              x + w * fx + w * 0.025 + c * w * fw * 0.3,
+              roofY - h * fh + h * 0.03 + r * h * fh * 0.28,
+              w * 0.02,
+              h * 0.026
+            );
+            ctx.fillStyle = '#101E2E';
+          }
+      }
+    );
+    ctx.fillStyle = 'rgba(16,30,46,0.9)';
+    ctx.fillRect(x - pad, roofY + h * 0.06, w + pad * 2, h * 0.2);
     return;
   }
 

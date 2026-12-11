@@ -129,6 +129,9 @@ export const TemplateMiniPreview: React.FC<TemplateMiniPreviewProps> = ({
     redo2_split: 'linear-gradient(180deg,#C9A877 0%,#E6CDA2 45%,#5E4630 46%,#2A1D12 100%)',
     redo2_ticker: 'linear-gradient(180deg,#05070D 0%,#1A1220 55%,#3A1420 78%,#070709 100%)',
     redo2_quote: 'linear-gradient(160deg,#5A3420 0%,#33200F 55%,#17100B 100%)',
+    redo3_weather: 'linear-gradient(180deg,#16283E 0%,#2E4A66 55%,#101E2E 100%)',
+    redo3_collage: 'linear-gradient(160deg,#2A2F3D 0%,#1B1E26 100%)',
+    redo3_medallion: 'linear-gradient(180deg,#5A3420,#17100B)',
   };
   const renderRedoBody = () => {
     const variant = preset.designVariant || '';
@@ -398,6 +401,229 @@ export const TemplateMiniPreview: React.FC<TemplateMiniPreviewProps> = ({
               <div className="text-[6.5px] font-bold text-[#FCD34D] bn-text">{cleanBadge}</div>
             </div>
             <div className="absolute bottom-2 left-2.5 text-[6.5px] font-extrabold">elakalens.com</div>
+          </div>
+        );
+
+      /* ---- Redo batch 3 (advertisement bar at the bottom of every card) ---- */
+      case 'redo3_weather':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 text-white" style={{ background: scene }}>
+            <span className="absolute top-1.5 left-2 text-[6.5px] font-extrabold tracking-widest">ELAKALENS</span>
+            <div className="absolute inset-x-3 top-[13%] rounded-xl border border-white/50 bg-white/20 px-2.5 py-2 backdrop-blur-[1px]">
+              <div className="flex items-center justify-between text-[6.5px] font-extrabold bn-text">
+                <span className="rounded-full bg-[#0A2846]/60 px-1.5 py-px">{cleanBadge}</span>
+                <span>ঢাকা</span>
+              </div>
+              <div className="text-[21px] font-black leading-none">৩২°</div>
+              <div className="text-[7px] font-bold bn-text">{sampleSubhead}</div>
+            </div>
+            <div className="absolute inset-x-3 bottom-2">{hl}</div>
+          </div>
+        );
+      case 'redo3_prayer':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 text-[#F5E7BC]" style={{ background: 'linear-gradient(180deg,#0B3D2A,#072A1D)' }}>
+            <div className="absolute inset-1.5 border border-[#D4AF37]" />
+            <div className="relative px-3 pt-2.5 text-center">
+              <div className="text-[9px] font-extrabold bn-text">{cleanBadge}</div>
+              <div className="mt-1.5 grid grid-cols-3 gap-1.5">
+                {['ফজর ৫:১২', 'যোহর ১২:০৫', 'আসর ৩:৪৮', 'মাগরিব ৫:৪৬', 'এশা ৭:০৮', 'সূর্যোদয় ৬:৩৪'].map((t) => (
+                  <div key={t} className="flex flex-col items-center">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#D4AF37] bg-[#F8F1DC] text-[8px] font-black text-[#0B3D2A]">◷</span>
+                    <span className="mt-0.5 text-[5.5px] font-bold bn-text">{t}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-1.5">{hl}</div>
+            </div>
+          </div>
+        );
+      case 'redo3_market':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 bg-[#FBF7EC] text-[#23201A]">
+            <div className="flex items-center justify-between bg-[#14532D] px-2.5 py-1.5 text-white">
+              <span className="text-[8px] font-extrabold bn-text">{cleanBadge}</span>
+              <span className="text-[6px] font-bold tracking-widest">ELAKALENS</span>
+            </div>
+            <div className="px-2.5 pt-1.5">{hl}</div>
+            <div className="mx-2.5 mt-1.5 border border-[#23201A]/40 text-[6.5px]">
+              <div className="flex justify-between bg-[#EFE6CF] px-1.5 py-0.5 font-extrabold text-[#14532D] bn-text">
+                <span>পণ্য</span><span>গতকাল</span><span>আজ</span><span>পরিবর্তন</span>
+              </div>
+              {rows.slice(0, 3).map((r, i) => (
+                <div key={i} className="flex justify-between border-t border-[#23201A]/20 px-1.5 py-0.5 bn-text">
+                  <span className="truncate font-semibold">{r.label}</span>
+                  <span className="font-extrabold">{r.value}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      case 'redo3_jobs':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 bg-[#EEF4FB] text-[#10233F]">
+            <div className="h-1 bg-[#123B7A]" />
+            <div className="relative px-2.5 pt-2">
+              <span className="text-[6.5px] font-extrabold tracking-widest">ELAKALENS</span>
+              <span className="absolute left-2.5 top-6 rounded-full bg-[#EA580C] px-1.5 py-px text-[6px] font-extrabold text-white bn-text">চাকরির খোঁজে</span>
+              <div className="relative mt-3 h-12 w-12 rounded-full border-[3px] border-[#123B7A] bg-gradient-to-b from-[#93AEC2] to-[#5E7350]">
+                <span className="absolute -bottom-2 -right-3 flex h-8 w-8 flex-col items-center justify-center rounded-full bg-[#EA580C] text-white">
+                  <span className="text-[8px] font-black leading-none bn-text">৪২০</span>
+                  <span className="text-[5px] font-bold bn-text">পদ</span>
+                </span>
+              </div>
+              <div className="absolute right-2.5 top-8 w-[52%]">{hl}</div>
+              <div className="mt-2 space-y-0.5 text-[6.5px] font-bold bn-text">
+                {rows.slice(0, 3).map((r, i) => (
+                  <div key={i}><span className="mr-1 inline-flex h-2.5 w-2.5 items-center justify-center rounded-full bg-[#15803D] text-[6px] text-white">✓</span>{r.label}</div>
+                ))}
+              </div>
+            </div>
+          </div>
+        );
+      case 'redo3_eid':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 text-center text-white" style={{ background: 'radial-gradient(circle at 50% 42%,#0A6B50,#032E22 78%)' }}>
+            <span className="absolute left-3 top-0 h-8 w-px bg-[#E3B93E]" />
+            <span className="absolute left-[9px] top-8 h-5 w-3.5 rounded-md bg-[#F6D87C]" />
+            <span className="absolute right-3 top-0 h-11 w-px bg-[#E3B93E]" />
+            <span className="absolute right-[9px] top-11 h-5 w-3.5 rounded-md bg-[#F6D87C]" />
+            <div className="relative mx-auto mt-5 flex h-[92px] w-[92px] flex-col items-center justify-center rounded-full border-2 border-[#E3B93E] bg-[#032E22]/60 px-2">
+              <span className="text-[13px] leading-none text-[#E3B93E]">☾</span>
+              <span className="mt-1 text-[15px] font-bold leading-tight text-[#F6D87C] bn-text" style={{ fontFamily: "'Galada', sans-serif" }}>ঈদ মোবারক</span>
+            </div>
+            <div className="mt-2 px-3">{hl}</div>
+          </div>
+        );
+      case 'redo3_ballot':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 bg-[#006A4E] text-white">
+            <span className="absolute right-[8%] top-[16%] h-24 w-24 rounded-full bg-[#F42A41]" />
+            <span className="absolute left-2.5 top-2 text-[6.5px] font-extrabold tracking-widest">ELAKALENS</span>
+            <span className="absolute left-2.5 top-6 rounded-full bg-white px-1.5 py-px text-[6px] font-extrabold text-[#006A4E] bn-text">{cleanBadge}</span>
+            <div className="relative mx-auto mt-12 w-[52%]">
+              <div className="mx-auto w-[58%] -rotate-3 rounded-sm bg-[#FFFDF4] px-1.5 py-1.5">
+                <div className="h-1 bg-[#006A4E]" />
+                <div className="mt-1 h-1 w-2/3 bg-[#006A4E]/40" />
+                <div className="mt-1 flex justify-end"><span className="flex h-3.5 w-3.5 items-center justify-center border border-[#F42A41] text-[8px] font-black text-[#F42A41]">✓</span></div>
+              </div>
+              <div className="rounded-md bg-[#E8F3EE] px-2 py-2 text-center">
+                <div className="rounded border border-[#006A4E] py-1 text-[9px] font-extrabold text-[#006A4E] bn-text">ব্যালট বাক্স</div>
+              </div>
+            </div>
+            <div className="mt-2 px-3 text-center">{hl}</div>
+          </div>
+        );
+      case 'redo3_scorebug':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 flex flex-col text-white">
+            <div className="relative h-[42%] bg-gradient-to-b from-[#C9A877] to-[#2A1D12]">
+              <span className="absolute left-2 top-1.5 text-[6.5px] font-extrabold tracking-widest">ELAKALENS</span>
+              <span className="absolute right-2 top-1.5 rounded-full bg-[#D92638] px-1.5 py-px text-[6px] font-black">● LIVE</span>
+              <div className="absolute bottom-1.5 left-0 space-y-1 text-[7px] font-extrabold bn-text">
+                <div className="bg-[#0B5D3B] py-0.5 pl-2 pr-3">বাংলাদেশ <span className="text-[#FDE047]">২৪৮/৬</span></div>
+                <div className="bg-black/85 py-0.5 pl-2 pr-3">প্রতিপক্ষ <span className="text-[#FDE047]">২২১/১০</span></div>
+              </div>
+            </div>
+            <div className="border-t-4 border-[#D92638] bg-[#0A0C10] px-2.5 py-1.5">
+              <span className="rounded-full bg-[#D92638] px-1.5 py-px text-[6px] font-extrabold bn-text">{cleanBadge}</span>
+              <div className="mt-1">{hl}</div>
+            </div>
+            <div className="flex-1 bg-white px-2.5 py-1.5 text-[#1F2937]">
+              <div className="text-[7px] font-extrabold text-[#0B5D3B] bn-text">ম্যাচের মূল তথ্য</div>
+              <div className="mt-0.5 space-y-0.5 text-[6.5px] font-semibold bn-text">
+                <div>◆ শেষ ওভারে দরকার ছিল ১৪ রান</div>
+                <div>◆ অধিনায়কের অপরাজিত ৮৩</div>
+              </div>
+            </div>
+          </div>
+        );
+      case 'redo3_collage':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 text-white" style={{ background: scene }}>
+            {[0, 1, 2, 3].map((i) => (
+              <div
+                key={i}
+                className="absolute rounded-md bg-white/10 p-1.5"
+                style={{
+                  left: `${(i % 2) * 46 - 4}%`,
+                  top: `${Math.floor(i / 2) * 34 + 2}%`,
+                  width: '52%',
+                  transform: `rotate(${i % 2 ? 3 : -3}deg)`,
+                }}
+              >
+                <div className="h-1.5 w-1/2 rounded bg-white/25" />
+                <div className="mt-1 h-1.5 w-full rounded bg-white/15" />
+                <div className="mt-1 h-1.5 w-2/3 rounded bg-white/15" />
+              </div>
+            ))}
+            <div className="absolute right-2 top-[12%] h-[46%] w-[42%] overflow-hidden rounded-lg border border-white/50 bg-gradient-to-b from-[#5A3420] to-[#17100B]">
+              <span className="absolute left-1/2 top-[16%] h-5 w-5 -translate-x-1/2 rounded-full bg-[#0F0A06]" />
+              <span className="absolute bottom-0 left-1/2 h-[46%] w-[86%] -translate-x-1/2 rounded-t-full bg-[#0F0A06]" />
+            </div>
+            <div
+              className="absolute bottom-0 left-0 w-[88%] px-2.5 pb-2 pt-3"
+              style={{ background: 'linear-gradient(135deg,#C81E1E,#7F1020)', clipPath: 'polygon(0 14%, 100% 0, 92% 100%, 0 100%)' }}
+            >
+              <span className="rounded-full bg-white px-1.5 py-px text-[6px] font-extrabold text-[#B91C1C] bn-text">{cleanBadge}</span>
+              <div className="mt-1 w-[86%]">{hl}</div>
+            </div>
+          </div>
+        );
+      case 'redo3_medallion':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 bg-[#F3EDE2] text-center text-[#2A1A22]">
+            <div className="absolute left-1/2 top-[-46%] h-44 w-44 -translate-x-1/2 rounded-full bg-[#E7D8C4]" />
+            <span className="absolute left-2.5 top-2 text-[6.5px] font-extrabold tracking-widest">ELAKALENS</span>
+            <div className="relative mx-auto mt-4 h-[74px] w-[74px] overflow-hidden rounded-full border-[3px] border-[#5B2144] bg-gradient-to-b from-[#5A3420] to-[#17100B]">
+              <span className="absolute left-1/2 top-[18%] h-6 w-6 -translate-x-1/2 rounded-full bg-[#0F0A06]" />
+              <span className="absolute bottom-0 left-1/2 h-[46%] w-[86%] -translate-x-1/2 rounded-t-full bg-[#0F0A06]" />
+            </div>
+            <div className="relative mt-2 px-3">{hl}</div>
+            <div className="relative mx-auto mt-2 inline-flex items-center gap-1.5 rounded-full border border-[#5B2144]/40 bg-white py-0.5 pl-2.5 pr-1 text-[7px] font-extrabold bn-text">
+              {sampleSubhead}
+              <span className="rounded-full bg-[#5B2144] px-1.5 py-px text-[6px] text-white">{cleanBadge}</span>
+            </div>
+          </div>
+        );
+      case 'redo3_reverse':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 flex flex-col">
+            <div className="relative px-2.5 py-2 text-[#FDE047]" style={{ background: 'linear-gradient(135deg,#5C1220,#4A0E18)' }}>
+              <span className="rounded-full bg-[#FDE047] px-1.5 py-px text-[6px] font-extrabold text-[#4A0E18] bn-text">{cleanBadge}</span>
+              <div className="mt-1.5">{hl}</div>
+              <div className="mt-1 border-t-2 border-[#FDE047]/60 pt-1 text-[7px] font-semibold text-white/90 line-clamp-2 bn-text">{sampleSubhead}</div>
+            </div>
+            <div className="flex-1 border-t-4 border-[#FDE047] bg-gradient-to-b from-[#7E93A6] via-[#D9BE96] to-[#3B3630]" />
+          </div>
+        );
+      case 'redo3_statement':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 border-l-[6px] border-[#1D4ED8] bg-white px-2.5 py-2 text-[#16181D]">
+            <span className="text-[6.5px] font-extrabold tracking-widest">ELAKALENS</span>
+            <div className="font-serif text-[26px] font-black leading-[0.6] text-[#1D4ED8]/25">“</div>
+            <div className="mt-1">{hl}</div>
+            <div className="mt-2 flex items-center justify-between border-t border-[#16181D]/30 pt-1">
+              <span className="text-[7px] font-extrabold bn-text">{sampleSubhead}</span>
+              <span className="rounded-full bg-[#EEF2FF] px-1.5 py-px text-[6px] font-extrabold text-[#1D4ED8] bn-text">{cleanBadge}</span>
+            </div>
+            <div className="mt-1.5 h-9 rounded bg-gradient-to-b from-[#C9A877] to-[#2A1D12]" />
+          </div>
+        );
+      case 'redo3_ribbon':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 bg-[#FBF6EA] text-center text-[#1E2A22]">
+            <div className="h-3" style={{ background: 'repeating-linear-gradient(115deg,#006A4E 0 14px,#D92638 14px 28px)' }} />
+            <span className="mt-1.5 inline-block rounded-full bg-[#006A4E] px-2 py-px text-[6.5px] font-extrabold text-white bn-text">বিজয় দিবস</span>
+            <div className="relative mx-3 mt-1.5">
+              <div className="h-11 rounded border-4 border-white bg-gradient-to-b from-[#C9A877] to-[#2A1D12] shadow" />
+              <span className="absolute -right-2 -top-3 flex h-11 w-11 flex-col items-center justify-center rounded-full border-2 border-dashed border-white bg-[#D92638] text-white">
+                <span className="text-[9px] font-black leading-none bn-text">১৬</span>
+                <span className="text-[5.5px] font-extrabold bn-text">ডিসেম্বর</span>
+              </span>
+            </div>
+            <div className="mt-1 px-3">{hl}</div>
+            <div className="absolute inset-x-0 bottom-0 h-3" style={{ background: 'repeating-linear-gradient(115deg,#006A4E 0 14px,#D92638 14px 28px)' }} />
           </div>
         );
       default:
