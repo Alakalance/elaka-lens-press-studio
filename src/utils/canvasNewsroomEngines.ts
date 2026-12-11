@@ -149,6 +149,229 @@ export function renderNewsroomEngine(
   };
 
   /* --------------------------------------------------------------------------
+     Redo batch 2 · B — Headline-top clean white (national desk).
+     White upper zone, red channel tab flush to the top-right edge, dark
+     left-aligned headline on a thick red bar, photo edge-to-edge below.
+     Advertisement: full-width bar under the card (renderer dock).
+     -------------------------------------------------------------------------- */
+  if (tpl === 'nr_top_headline_framed' && s.designVariant === 'redo2_clean') {
+    const RED = '#C81E1E';
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, W, deckBottom);
+    overlayPaperGrain(ctx, s, 0, 0, W, deckBottom);
+
+    const photoH = Math.round(deckBottom * 0.52);
+    const photoY = deckBottom - photoH;
+
+    // Date top-left, small and quiet
+    if (isElementActive(s, 'date') && dateText) {
+      ctx.save();
+      ctx.font = `600 21px ${getUiBodyFontStack(s)}`;
+      ctx.fillStyle = '#6B7280';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(dateText, 52, 42);
+      ctx.restore();
+    }
+    // Category kicker under the date
+    if (isElementActive(s, 'category') && s.categoryPosMode !== 'custom' && (s.category || '').trim()) {
+      ctx.save();
+      ctx.fillStyle = RED;
+      ctx.fillRect(52, 74, 12, 12);
+      ctx.font = `800 22px ${getUiBodyFontStack(s)}`;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(s.category.trim(), 76, 81);
+      ctx.restore();
+    }
+
+    // Red channel tab flush to the top-right edge
+    if (isLogoAuto && isElementActive(s, 'logo')) {
+      const tabW = 348;
+      const tabH = 66;
+      ctx.save();
+      ctx.fillStyle = RED;
+      ctx.beginPath();
+      ctx.moveTo(W - tabW + 26, 0);
+      ctx.lineTo(W, 0);
+      ctx.lineTo(W, tabH);
+      ctx.lineTo(W - tabW, tabH);
+      ctx.closePath();
+      ctx.fill();
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.font = '800 31px Inter, "Space Grotesk", sans-serif';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText('ELAKA', W - tabW + 44, tabH / 2 + 1);
+      const elakaW = ctx.measureText('ELAKA').width;
+      ctx.fillStyle = '#FDE047';
+      ctx.fillText('LENS', W - tabW + 44 + elakaW, tabH / 2 + 1);
+      ctx.restore();
+      interactiveBoxes.logo = { x: W - tabW, y: 0, w: tabW, h: tabH, label: 'লোগো' };
+    }
+
+    // Headline block on a thick red bar
+    const hlTop = 128;
+    const hlZoneH = Math.max(200, photoY - hlTop - 28);
+    ctx.fillStyle = RED;
+    ctx.fillRect(52, hlTop + 6, 14, Math.min(hlZoneH - 12, 292));
+    drawEditorialTypography(ctx, rc, {
+      x: 96,
+      y: hlTop,
+      maxW: W - 96 - 60,
+      maxH: hlZoneH,
+      align: 'left',
+      isLightBg: true,
+      overrideTextColor: '#14181E',
+      overrideHighlightColor: RED,
+      overrideSubColor: '#5B6470',
+      overrideSideBarShow: false,
+      anchor: 'top',
+    });
+
+    // Photo edge-to-edge below, red rule on its top edge
+    drawPhotoArea(ctx, rc, 0, photoY, W, photoH, 0, 'campus');
+    ctx.fillStyle = RED;
+    ctx.fillRect(0, photoY, W, 5);
+    drawCreditAuto(36, deckBottom - 18);
+
+    return { handled: true, photoRect: { x: 0, y: photoY, w: W, h: photoH }, seamY: photoY };
+  }
+
+  /* --------------------------------------------------------------------------
+     Redo batch 2 · C — PSD frame (local/citizen).
+     Coloured top band with centred headline, photo inset inside the frame,
+     white footer with dots + pill + website/logo.
+     Advertisement: full-width bar under the card (renderer dock).
+     -------------------------------------------------------------------------- */
+  if (tpl === 'nr_top_headline_framed' && s.designVariant === 'redo2_psd') {
+    const frameW = W;
+    const BAND = '#A63A17';
+    const BAND2 = '#7C2A10';
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, frameW, deckBottom);
+
+    // Top band with centred headline
+    const bandH = Math.round(deckBottom * 0.245);
+    const bandGrad = ctx.createLinearGradient(0, 0, frameW, bandH);
+    bandGrad.addColorStop(0, BAND);
+    bandGrad.addColorStop(1, BAND2);
+    ctx.fillStyle = bandGrad;
+    ctx.fillRect(0, 0, frameW, bandH);
+    overlayPaperGrain(ctx, s, 0, 0, frameW, bandH);
+
+    if (isElementActive(s, 'date') && dateText) {
+      ctx.save();
+      ctx.font = `600 20px ${getUiBodyFontStack(s)}`;
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(dateText, 40, 38);
+      ctx.restore();
+    }
+    if (isElementActive(s, 'category') && s.categoryPosMode !== 'custom' && (s.category || '').trim()) {
+      ctx.save();
+      ctx.font = `800 20px ${getUiBodyFontStack(s)}`;
+      const cat = s.category.trim();
+      const pw = ctx.measureText(cat).width + 34;
+      ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+      ctx.lineWidth = 1.8;
+      roundRect(ctx, frameW - 40 - pw, 20, pw, 36, 18);
+      ctx.stroke();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(cat, frameW - 40 - pw / 2, 39);
+      ctx.restore();
+    }
+
+    drawEditorialTypography(ctx, rc, {
+      x: 52,
+      y: 66,
+      maxW: frameW - 104,
+      maxH: bandH - 84,
+      align: 'center',
+      isLightBg: false,
+      overrideTextColor: '#FFFFFF',
+      overrideHighlightColor: '#FDBA74',
+      overrideSubhead: '',
+      overrideSideBarShow: false,
+    });
+
+    // Photo inset inside the frame
+    const inset = 40;
+    const photoY = bandH + 34;
+    const footerH = Math.round(deckBottom * 0.205);
+    const photoH = deckBottom - footerH - photoY - 58;
+    const photoRect = { x: inset, y: photoY, w: frameW - inset * 2, h: photoH };
+    drawPhotoArea(ctx, rc, photoRect.x, photoRect.y, photoRect.w, photoRect.h, 6, 'river');
+    ctx.strokeStyle = 'rgba(36,23,18,0.28)';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(photoRect.x, photoRect.y, photoRect.w, photoRect.h);
+    drawCreditAuto(photoRect.x + 16, photoY + photoH - 16);
+
+    // Caption (subhead) under the photo
+    const capY = photoY + photoH + 34;
+    if (isElementActive(s, 'subhead') && (s.subhead || '').trim()) {
+      ctx.save();
+      ctx.font = `600 22px ${getUiBodyFontStack(s)}`;
+      ctx.fillStyle = '#6B5A4E';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(truncateText(ctx, s.subhead.trim(), frameW - 120), frameW / 2, capY);
+      ctx.restore();
+    }
+
+    // White footer: three dots, pill, website + logo
+    const footTop = deckBottom - footerH;
+    ctx.save();
+    [-26, 0, 26].forEach((dx, i) => {
+      ctx.fillStyle = i === 1 ? BAND : 'rgba(36,23,18,0.3)';
+      ctx.beginPath();
+      ctx.arc(frameW / 2 + dx, footTop + 26, 6, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.restore();
+
+    if (isElementActive(s, 'footerCta') && (s.footerCta || '').trim()) {
+      ctx.save();
+      ctx.font = `800 23px ${getUiBodyFontStack(s)}`;
+      const pillTxt = `— ${s.footerCta.trim()} —`;
+      const pw = Math.min(frameW - 140, ctx.measureText(pillTxt).width + 56);
+      const pillY = footTop + 52;
+      ctx.fillStyle = BAND;
+      roundRect(ctx, frameW / 2 - pw / 2, pillY, pw, 54, 27);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(truncateText(ctx, pillTxt, pw - 36), frameW / 2, pillY + 28);
+      ctx.restore();
+    }
+
+    if (isElementActive(s, 'domain') && (s.domainText || '').trim()) {
+      ctx.save();
+      ctx.font = '800 23px Inter, sans-serif';
+      ctx.fillStyle = '#241712';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(s.domainText.trim(), 40, deckBottom - 44);
+      ctx.restore();
+    }
+    if (isLogoAuto && isElementActive(s, 'logo')) {
+      drawBrandLogo(ctx, rc, frameW - 40, deckBottom - 78, 46, true, true, false);
+    }
+
+    // Thin frame line around the whole card area
+    ctx.strokeStyle = 'rgba(166,58,23,0.5)';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(9, 9, frameW - 18, deckBottom - 18);
+
+    return { handled: true, photoRect, seamY: bandH };
+  }
+
+  /* --------------------------------------------------------------------------
      1. nr_top_headline_framed — Top Headline & Spacious Framed Bottom Photo
      -------------------------------------------------------------------------- */
   if (tpl === 'nr_top_headline_framed') {
@@ -224,6 +447,76 @@ export function renderNewsroomEngine(
   /* --------------------------------------------------------------------------
      2. nr_seam_overlap_card — Overlapping Seam Card + Center Seam Emblem
      -------------------------------------------------------------------------- */
+
+  /* Redo batch: Seam Overlap — photo-first split with an accent spine down
+     the deck and the category badge straddling the seam at the left, instead
+     of the old centred floating white card. */
+  if (tpl === 'nr_seam_overlap_card' && s.designVariant === 'redo_seam') {
+    const photoH = Math.round(deckBottom * 0.52);
+    const photoRect = { x: 0, y: 0, w: W, h: photoH };
+    drawPhotoArea(ctx, rc, 0, 0, W, photoH, 0, 'river');
+
+    const topScrim = ctx.createLinearGradient(0, 0, 0, 130);
+    topScrim.addColorStop(0, 'rgba(10, 12, 16, 0.6)');
+    topScrim.addColorStop(1, 'rgba(10, 12, 16, 0)');
+    ctx.fillStyle = topScrim;
+    ctx.fillRect(0, 0, W, 130);
+    if (isLogoAuto && isElementActive(s, 'logo')) {
+      drawBrandLogo(ctx, rc, 44, 26, 48, false, false, true);
+    }
+    if (isElementActive(s, 'date') && dateText) {
+      drawBorderlessDateBadge(ctx, rc, W - 44, 34, 'right', true, false, false);
+    }
+    drawCreditAuto(44, photoH - 66);
+
+    // Paper deck with a full-height accent spine
+    ctx.fillStyle = s.bgColor;
+    ctx.fillRect(0, photoH, W, deckBottom - photoH);
+    overlayPaperGrain(ctx, s, 0, photoH, W, deckBottom - photoH);
+    ctx.fillStyle = s.accentColor;
+    ctx.fillRect(0, photoH, 16, deckBottom - photoH);
+
+    // Category badge straddling the seam, anchored left
+    if (isElementActive(s, 'category') && s.categoryPosMode !== 'custom') {
+      drawCategoryBadgeAt(ctx, rc, 64, photoH - 19, isLightBg);
+    }
+
+    const footerTop = drawEditorialFooter(ctx, rc, W, deckBottom, isLightBg);
+    // Ruled info strip above the footer so the deck never feels empty
+    const infoRows = resolveRows(s.infoRows).slice(0, 3);
+    const stripH = 64;
+    const stripTop = footerTop - stripH - 8;
+    ctx.save();
+    ctx.fillStyle = isLightBg ? 'rgba(24,22,18,0.3)' : 'rgba(243,240,232,0.3)';
+    ctx.fillRect(64, stripTop, W - 128, 1.5);
+    const colW = (W - 128) / 3;
+    infoRows.forEach((row, i) => {
+      const cx = 64 + i * colW;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.font = `800 17px ${getUiBodyFontStack(s)}`;
+      ctx.fillStyle = s.accentColor;
+      ctx.fillText(truncateText(ctx, row.label, colW - 24), cx, stripTop + 14);
+      ctx.font = `700 23px ${getUiBodyFontStack(s)}`;
+      ctx.fillStyle = s.textColor;
+      ctx.fillText(truncateText(ctx, row.value, colW - 24), cx, stripTop + 38);
+    });
+    ctx.restore();
+
+    const textTop = photoH + 52;
+    drawEditorialTypography(ctx, rc, {
+      x: 64,
+      y: textTop,
+      maxW: W - 128,
+      maxH: Math.max(130, stripTop - textTop - 12),
+      align: 'left',
+      isLightBg,
+      anchor: 'top',
+    });
+
+    return { handled: true, photoRect, seamY: photoH };
+  }
+
   if (tpl === 'nr_seam_overlap_card') {
     const photoH = Math.round(deckBottom * (isWide ? 0.50 : 0.55));
     const photoRect = { x: 0, y: 0, w: W, h: photoH };
@@ -404,6 +697,137 @@ export function renderNewsroomEngine(
       overrideSubColor: 'rgba(243, 244, 246, 0.82)',
       overrideHighlightColor: isLightHex(s.highlightColor) ? s.highlightColor : '#FACC15',
     });
+
+    return { handled: true, photoRect, seamY: null };
+  }
+
+  /* --------------------------------------------------------------------------
+     Redo batch 2 · G — Quote portrait (opinion/interview).
+     Portrait against a saturated espresso gradient on the right, quote text
+     in the left negative space, big quote mark, speaker name + title under
+     the portrait. Advertisement: full-width bar under the card (renderer
+     dock), so the portrait gets a proper 3:4 ratio instead of a squeezed
+     sliver.
+     -------------------------------------------------------------------------- */
+  if (tpl === 'nr_quote_floating_portrait' && s.designVariant === 'redo2_quote') {
+    const fx = 0;
+    const fw = W;
+
+    const grad = ctx.createLinearGradient(fx, 0, W, deckBottom);
+    grad.addColorStop(0, '#33200F');
+    grad.addColorStop(0.55, '#20130A');
+    grad.addColorStop(1, '#120B06');
+    ctx.fillStyle = grad;
+    ctx.fillRect(fx, 0, fw, deckBottom);
+    const glow = ctx.createRadialGradient(
+      fx + fw * 0.78, deckBottom * 0.34, 40,
+      fx + fw * 0.78, deckBottom * 0.34, fw * 0.75
+    );
+    glow.addColorStop(0, 'rgba(230,126,34,0.34)');
+    glow.addColorStop(1, 'rgba(230,126,34,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(fx, 0, fw, deckBottom);
+    overlayPaperGrain(ctx, s, fx, 0, fw, deckBottom);
+
+    if (isLogoAuto && isElementActive(s, 'logo')) {
+      drawBrandLogo(ctx, rc, fx + 44, 40, 44, false, false, false);
+    }
+    if (isElementActive(s, 'date') && dateText) {
+      ctx.save();
+      ctx.font = `600 20px ${getUiBodyFontStack(s)}`;
+      ctx.fillStyle = 'rgba(246,239,234,0.75)';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(dateText, W - 44, 62);
+      ctx.restore();
+    }
+
+    // Portrait on the right — a true 3:4 frame, wide enough to breathe.
+    const pW = Math.round(W * 0.44);
+    const pH = Math.round((pW * 4) / 3);
+    const pX = W - 44 - pW;
+    const pY = Math.round(deckBottom * 0.12);
+    const photoRect = { x: pX, y: pY, w: pW, h: pH };
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.5)';
+    ctx.shadowBlur = 34;
+    ctx.shadowOffsetY = 12;
+    ctx.fillStyle = '#1A0F08';
+    roundRect(ctx, pX, pY, pW, pH, 18);
+    ctx.fill();
+    ctx.restore();
+    drawPhotoArea(ctx, rc, pX, pY, pW, pH, 18, 'portrait');
+    ctx.strokeStyle = 'rgba(252,211,77,0.55)';
+    ctx.lineWidth = 2.5;
+    roundRect(ctx, pX, pY, pW, pH, 18);
+    ctx.stroke();
+
+    // Speaker name + title under the portrait
+    const spY = pY + pH + 44;
+    if (isElementActive(s, 'subhead') && (s.subhead || '').trim()) {
+      ctx.save();
+      ctx.font = `800 31px ${getUiBodyFontStack(s)}`;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(truncateText(ctx, s.subhead.trim(), pW + 60), W - 44, spY);
+      ctx.restore();
+    }
+    if (isElementActive(s, 'category') && (s.category || '').trim()) {
+      ctx.save();
+      ctx.font = `700 22px ${getUiBodyFontStack(s)}`;
+      ctx.fillStyle = '#FCD34D';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(truncateText(ctx, s.category.trim(), pW + 60), W - 44, spY + 42);
+      ctx.restore();
+    }
+
+    // Big quote mark + quote text in the left negative space
+    ctx.save();
+    ctx.font = '900 190px Georgia, "Noto Serif Bengali", serif';
+    ctx.fillStyle = 'rgba(252,211,77,0.9)';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillText('“', fx + 40, Math.round(deckBottom * 0.1));
+    ctx.restore();
+
+    drawEditorialTypography(ctx, rc, {
+      x: fx + 52,
+      y: Math.round(deckBottom * 0.26),
+      maxW: pX - (fx + 52) - 36,
+      maxH: Math.round(deckBottom * 0.48),
+      align: 'left',
+      isLightBg: false,
+      overrideTextColor: '#FFFFFF',
+      overrideHighlightColor: '#FCD34D',
+      overrideSubhead: '',
+      overrideSideBarShow: false,
+      anchor: 'top',
+    });
+
+    // Quiet footer inside the field
+    ctx.save();
+    ctx.strokeStyle = 'rgba(252,211,77,0.35)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(fx + 52, deckBottom - 92);
+    ctx.lineTo(W - 44, deckBottom - 92);
+    ctx.stroke();
+    ctx.font = '800 22px Inter, sans-serif';
+    ctx.fillStyle = 'rgba(246,239,234,0.9)';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    if (isElementActive(s, 'domain') && (s.domainText || '').trim()) {
+      ctx.fillText(s.domainText.trim(), fx + 52, deckBottom - 56);
+    }
+    if (isElementActive(s, 'footerCta') && (s.footerCta || '').trim()) {
+      ctx.font = `700 21px ${getUiBodyFontStack(s)}`;
+      ctx.fillStyle = '#FCD34D';
+      ctx.textAlign = 'right';
+      ctx.fillText(s.footerCta.trim(), W - 44, deckBottom - 56);
+    }
+    ctx.restore();
 
     return { handled: true, photoRect, seamY: null };
   }
@@ -647,6 +1071,120 @@ export function renderNewsroomEngine(
     });
 
     return { handled: true, photoRect, seamY: null };
+  }
+
+  /* --------------------------------------------------------------------------
+     Redo batch 2 · J — Breaking ticker.
+     Photo top, angled red 'ব্রেকিং নিউজ' pill overlapping the seam, deep-red
+     panel with centred headline, red ticker strip along the bottom.
+     Advertisement: full-width bar under the ticker (renderer dock).
+     -------------------------------------------------------------------------- */
+  if (tpl === 'nr_breaking_broadcast_ticker' && s.designVariant === 'redo2_ticker') {
+    const RED = '#D92638';
+    const tickerH = 88;
+    const tickerTop = deckBottom - tickerH;
+    const photoH = Math.round(deckBottom * 0.55);
+    const photoRect = { x: 0, y: 0, w: W, h: photoH };
+    drawPhotoArea(ctx, rc, 0, 0, W, photoH, 0, 'night');
+
+    const topScrim = ctx.createLinearGradient(0, 0, 0, 130);
+    topScrim.addColorStop(0, 'rgba(8,4,6,0.62)');
+    topScrim.addColorStop(1, 'rgba(8,4,6,0)');
+    ctx.fillStyle = topScrim;
+    ctx.fillRect(0, 0, W, 130);
+    if (isLogoAuto && isElementActive(s, 'logo')) {
+      drawBrandLogo(ctx, rc, 44, 30, 48, false, false, true);
+    }
+    if (isElementActive(s, 'date') && dateText) {
+      drawBorderlessDateBadge(ctx, rc, W - 44, 38, 'right', true, false, false);
+    }
+    drawCreditAuto(W - 300, photoH - 18);
+
+    // Deep-red panel
+    const panelGrad = ctx.createLinearGradient(0, photoH, 0, tickerTop);
+    panelGrad.addColorStop(0, '#2A070D');
+    panelGrad.addColorStop(1, '#12040A');
+    ctx.fillStyle = panelGrad;
+    ctx.fillRect(0, photoH, W, tickerTop - photoH);
+    overlayPaperGrain(ctx, s, 0, photoH, W, tickerTop - photoH);
+    ctx.fillStyle = RED;
+    ctx.fillRect(0, photoH, W, 5);
+
+    // Angled breaking pill overlapping the seam
+    if (isElementActive(s, 'breakingBadge')) {
+      const pillTxt = (s.breakingBadgeText || '● ব্রেকিং নিউজ').trim();
+      ctx.save();
+      ctx.font = `900 32px ${getUiBodyFontStack(s)}`;
+      const pw = ctx.measureText(pillTxt).width + 56;
+      const ph = 62;
+      ctx.translate(48 + pw / 2, photoH - 4);
+      ctx.rotate((-2.5 * Math.PI) / 180);
+      ctx.shadowColor = 'rgba(0,0,0,0.45)';
+      ctx.shadowBlur = 18;
+      ctx.shadowOffsetY = 6;
+      ctx.fillStyle = RED;
+      roundRect(ctx, -pw / 2, -ph / 2, pw, ph, 12);
+      ctx.fill();
+      ctx.shadowColor = 'transparent';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(pillTxt, 0, 2);
+      ctx.restore();
+      interactiveBoxes.breakingBadge = { x: 48, y: photoH - 35, w: pw, h: ph, label: 'ব্রেকিং ব্যাজ' };
+    }
+    // Live dots, top-right of the panel (broadcast furniture)
+    ctx.save();
+    [0, 1, 2].forEach((i) => {
+      ctx.fillStyle = i === 0 ? RED : 'rgba(255,255,255,0.35)';
+      ctx.beginPath();
+      ctx.arc(W - 60 - i * 34, photoH + 44, 9, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.restore();
+
+    drawEditorialTypography(ctx, rc, {
+      x: 64,
+      y: photoH + 64,
+      maxW: W - 128,
+      maxH: tickerTop - photoH - 96,
+      align: 'center',
+      isLightBg: false,
+      overrideTextColor: '#FFFFFF',
+      overrideHighlightColor: '#FBBF24',
+      overrideSubColor: 'rgba(255,255,255,0.8)',
+      overrideSideBarShow: false,
+    });
+
+    // Ticker strip
+    ctx.fillStyle = RED;
+    ctx.fillRect(0, tickerTop, W, tickerH);
+    ctx.fillStyle = '#7F1020';
+    ctx.fillRect(0, tickerTop, 196, tickerH);
+    ctx.save();
+    ctx.textBaseline = 'middle';
+    ctx.font = `900 30px ${getUiBodyFontStack(s)}`;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.textAlign = 'center';
+    ctx.fillText('সর্বশেষ', 98, tickerTop + tickerH / 2 + 1);
+    const tickerTxt = [s.subhead, s.footerCta]
+      .map((t) => (t || '').trim())
+      .filter(Boolean)
+      .join('  •  ');
+    ctx.font = `700 25px ${getUiBodyFontStack(s)}`;
+    ctx.textAlign = 'left';
+    ctx.fillText(truncateText(ctx, tickerTxt, W - 196 - 300), 224, tickerTop + tickerH / 2 + 1);
+    ctx.font = '800 24px Inter, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('ELAKALENS', W - 40, tickerTop + tickerH / 2 - 16);
+    if (isElementActive(s, 'date') && dateText) {
+      ctx.font = `600 19px ${getUiBodyFontStack(s)}`;
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.fillText(dateText, W - 40, tickerTop + tickerH / 2 + 20);
+    }
+    ctx.restore();
+
+    return { handled: true, photoRect, seamY: photoH };
   }
 
   /* --------------------------------------------------------------------------
@@ -910,6 +1448,115 @@ export function renderNewsroomEngine(
   }
 
   /* --------------------------------------------------------------------------
+     Redo batch 2 · F — Vertical split (sports).
+     Full-height photo on the left with a diagonal seam, solid deep-green
+     panel on the right carrying badge, headline, score rows and logo+date.
+     Advertisement: full-width bar under the card (renderer dock).
+     -------------------------------------------------------------------------- */
+  if (tpl === 'nr_sports_scoreboard_card' && s.designVariant === 'redo2_split') {
+    const contentW = W;
+
+    // Panel first (photo's diagonal edge overlaps it)
+    const panelGrad = ctx.createLinearGradient(0, 0, contentW, deckBottom);
+    panelGrad.addColorStop(0, '#0E3527');
+    panelGrad.addColorStop(1, '#061A12');
+    ctx.fillStyle = panelGrad;
+    ctx.fillRect(0, 0, contentW, deckBottom);
+    overlayPaperGrain(ctx, s, 0, 0, contentW, deckBottom);
+
+    // Diagonal photo, left, full height
+    const photoTopW = Math.round(contentW * 0.52);
+    const photoBotW = Math.round(contentW * 0.42);
+    const photoRect = { x: 0, y: 0, w: photoTopW, h: deckBottom };
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(photoTopW, 0);
+    ctx.lineTo(photoBotW, deckBottom);
+    ctx.lineTo(0, deckBottom);
+    ctx.closePath();
+    ctx.clip();
+    drawPhotoArea(ctx, rc, 0, 0, photoTopW, deckBottom, 0, 'crowd');
+    ctx.restore();
+    // Accent edge along the diagonal
+    ctx.save();
+    ctx.strokeStyle = '#FACC15';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(photoTopW, 0);
+    ctx.lineTo(photoBotW, deckBottom);
+    ctx.stroke();
+    ctx.restore();
+    drawCreditAuto(32, deckBottom - 20);
+
+    const tx = Math.round(contentW * 0.52) + 36;
+    const tw = contentW - tx - 42;
+
+    if (isElementActive(s, 'category') && s.categoryPosMode !== 'custom') {
+      drawCategoryBadgeAt(ctx, rc, tx, 62, false);
+    }
+
+    drawEditorialTypography(ctx, rc, {
+      x: tx,
+      y: 150,
+      maxW: tw,
+      maxH: Math.round(deckBottom * 0.34),
+      align: 'left',
+      isLightBg: false,
+      overrideTextColor: '#FFFFFF',
+      overrideHighlightColor: '#FACC15',
+      overrideSubColor: 'rgba(255,255,255,0.78)',
+      overrideSideBarShow: false,
+      anchor: 'top',
+    });
+
+    // Score rows as a mini scoreboard
+    const rows = resolveRows(s.infoRows).slice(0, 3);
+    let ry = Math.round(deckBottom * 0.55);
+    ctx.save();
+    rows.forEach((row) => {
+      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(tx, ry);
+      ctx.lineTo(tx + tw, ry);
+      ctx.stroke();
+      ctx.textBaseline = 'middle';
+      ctx.font = `700 21px ${getUiBodyFontStack(s)}`;
+      ctx.fillStyle = 'rgba(239,245,241,0.75)';
+      ctx.textAlign = 'left';
+      ctx.fillText(truncateText(ctx, row.label, tw * 0.4), tx, ry + 34);
+      ctx.font = `900 25px ${getUiBodyFontStack(s)}`;
+      ctx.fillStyle = '#FACC15';
+      ctx.textAlign = 'right';
+      ctx.fillText(truncateText(ctx, row.value, tw * 0.58), tx + tw, ry + 34);
+      ry += 68;
+    });
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+    ctx.beginPath();
+    ctx.moveTo(tx, ry);
+    ctx.lineTo(tx + tw, ry);
+    ctx.stroke();
+    ctx.restore();
+
+    // Logo + date stacked at the panel bottom
+    if (isLogoAuto && isElementActive(s, 'logo')) {
+      drawBrandLogo(ctx, rc, tx, deckBottom - 152, 48, false, false, false);
+    }
+    if (isElementActive(s, 'date') && dateText) {
+      ctx.save();
+      ctx.font = `600 21px ${getUiBodyFontStack(s)}`;
+      ctx.fillStyle = 'rgba(239,245,241,0.8)';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(dateText, tx, deckBottom - 72);
+      ctx.restore();
+    }
+
+    return { handled: true, photoRect, seamY: null };
+  }
+
+  /* --------------------------------------------------------------------------
      8. nr_sports_scoreboard_card — Sports Action Photo + Diagonal Slash + Scorecard
      -------------------------------------------------------------------------- */
   if (tpl === 'nr_sports_scoreboard_card') {
@@ -1067,6 +1714,133 @@ export function renderNewsroomEngine(
   /* --------------------------------------------------------------------------
      10. nr_broadsheet_newspaper — Authentic Front-Page Newspaper Broadsheet
      -------------------------------------------------------------------------- */
+
+  /* Redo batch: Frontpage Broadsheet — a real newspaper front page: framed
+     paper, double-rule masthead, dateline strip, headline over a captioned
+     photo, and a ruled index strip above the footer. */
+  if (tpl === 'nr_broadsheet_newspaper' && s.designVariant === 'redo_broadsheet') {
+    const padX = 64;
+    const ink = isLightBg ? 'rgba(24,22,18,0.88)' : 'rgba(243,240,232,0.88)';
+    ctx.fillStyle = s.bgColor;
+    ctx.fillRect(0, 0, W, deckBottom);
+    overlayPaperGrain(ctx, s, 0, 0, W, deckBottom);
+
+    // Double frame like a printed broadsheet page
+    ctx.save();
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(24, 24, W - 48, deckBottom - 48);
+    ctx.lineWidth = 1;
+    ctx.strokeRect(32, 32, W - 64, deckBottom - 64);
+    ctx.restore();
+
+    // Masthead row: date | logo | section
+    if (isElementActive(s, 'date') && dateText) {
+      drawBorderlessDateBadge(ctx, rc, padX, 52, 'left', false, isLightBg, true);
+    }
+    if (isLogoAuto && isElementActive(s, 'logo')) {
+      drawBrandLogo(ctx, rc, W / 2 - 132, 40, 56, isLightBg, false, false);
+    }
+    ctx.save();
+    ctx.font = `700 22px ${getUiBodyFontStack(s)}`;
+    ctx.fillStyle = s.accentColor;
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(s.cardLang === 'en' ? 'FRONT PAGE' : 'প্রথম পাতা', W - padX, 66);
+    ctx.restore();
+
+    // Thick-thin double rule under the masthead
+    ctx.save();
+    ctx.fillStyle = ink;
+    ctx.fillRect(padX, 118, W - padX * 2, 5);
+    ctx.fillRect(padX, 129, W - padX * 2, 1.5);
+    ctx.restore();
+
+    // Dateline strip: category kicker left, time right
+    ctx.save();
+    ctx.textBaseline = 'middle';
+    if (isElementActive(s, 'category') && (s.category || '').trim()) {
+      ctx.font = `800 21px ${getUiBodyFontStack(s)}`;
+      ctx.fillStyle = s.accentColor;
+      ctx.textAlign = 'left';
+      ctx.fillText(s.category.trim(), padX, 156);
+    }
+    if (isElementActive(s, 'time') && (s.timeText || '').trim()) {
+      ctx.font = `600 20px ${getUiBodyFontStack(s)}`;
+      ctx.fillStyle = isLightBg ? 'rgba(24,22,18,0.66)' : 'rgba(243,240,232,0.7)';
+      ctx.textAlign = 'right';
+      ctx.fillText(s.timeText.trim(), W - padX, 156);
+    }
+    ctx.restore();
+
+    const footerTop = drawEditorialFooter(ctx, rc, W, deckBottom, isLightBg);
+    const hlTop = 190;
+    const hlZoneH = 300;
+    drawEditorialTypography(ctx, rc, {
+      x: padX,
+      y: hlTop,
+      maxW: W - padX * 2,
+      maxH: hlZoneH,
+      align: 'left',
+      isLightBg,
+      anchor: 'top',
+    });
+
+    // Captioned photo, then a ruled index strip (today's index, like a paper)
+    const indexH = 108;
+    const indexTop = footerTop - indexH - 12;
+    const captionH = isElementActive(s, 'credit') && (s.creditText || '').trim() ? 34 : 0;
+    const photoTop = hlTop + hlZoneH + 18;
+    const photoH = Math.max(180, indexTop - captionH - photoTop - 12);
+    const photoRect = { x: padX, y: photoTop, w: W - padX * 2, h: photoH };
+    drawPhotoArea(ctx, rc, photoRect.x, photoRect.y, photoRect.w, photoRect.h, 0, 'street');
+    if (showFrame) {
+      ctx.save();
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(photoRect.x, photoRect.y, photoRect.w, photoRect.h);
+      ctx.restore();
+    }
+    if (captionH > 0) {
+      ctx.save();
+      ctx.font = `italic 500 17px ${getUiBodyFontStack(s)}`;
+      ctx.fillStyle = isLightBg ? 'rgba(24,22,18,0.68)' : 'rgba(243,240,232,0.72)';
+      ctx.textBaseline = 'top';
+      ctx.textAlign = 'left';
+      ctx.fillText(truncateText(ctx, `ছবি: ${s.creditText.trim()}`, photoRect.w * 0.7), padX, photoTop + photoH + 8);
+      ctx.textAlign = 'right';
+      ctx.fillText('এলাকালেন্স', W - padX, photoTop + photoH + 8);
+      ctx.restore();
+    }
+
+    const rows = resolveRows(s.infoRows).slice(0, 3);
+    ctx.save();
+    ctx.fillStyle = ink;
+    ctx.fillRect(padX, indexTop, W - padX * 2, 2.5);
+    ctx.fillRect(padX, indexTop + 6, W - padX * 2, 1);
+    const colW = (W - padX * 2) / 3;
+    rows.forEach((row, i) => {
+      const cx = padX + i * colW;
+      if (i > 0) {
+        ctx.fillStyle = isLightBg ? 'rgba(24,22,18,0.28)' : 'rgba(243,240,232,0.28)';
+        ctx.fillRect(cx - 14, indexTop + 22, 1, indexH - 34);
+      }
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.font = `800 18px ${getUiBodyFontStack(s)}`;
+      ctx.fillStyle = s.accentColor;
+      ctx.fillText(truncateText(ctx, row.label, colW - 36), cx, indexTop + 24);
+      ctx.font = `700 24px ${getUiBodyFontStack(s)}`;
+      ctx.fillStyle = s.textColor;
+      wrapPlainLines(ctx, row.value, colW - 36).slice(0, 2).forEach((ln, li) => {
+        ctx.fillText(ln, cx, indexTop + 52 + li * 30);
+      });
+    });
+    ctx.restore();
+
+    return { handled: true, photoRect, seamY: photoTop };
+  }
+
   if (tpl === 'nr_broadsheet_newspaper') {
     const padX = 48;
     overlayPaperGrain(ctx, s, 0, 0, W, deckBottom);
@@ -1378,6 +2152,133 @@ export function renderNewsroomEngine(
   }
 
   /* --------------------------------------------------------------------------
+     Redo batch 2 · A — Photo-top portal card (daily news).
+     Full-bleed photo on top, saturated royal-blue headline panel below,
+     white logo pill overlapping the photo, red date ribbon top-right,
+     category badge straddling the seam, footer row inside the panel.
+     Advertisement: full-width bar under the panel (renderer dock).
+     -------------------------------------------------------------------------- */
+  if (tpl === 'nr_photo_first_split' && s.designVariant === 'redo2_portal') {
+    const photoH = Math.round(deckBottom * 0.6);
+    const photoRect = { x: 0, y: 0, w: W, h: photoH };
+    drawPhotoArea(ctx, rc, 0, 0, W, photoH, 0, 'street');
+    drawCreditAuto(W - 300, photoH - 18);
+
+    // Saturated panel below
+    const panelGrad = ctx.createLinearGradient(0, photoH, 0, deckBottom);
+    panelGrad.addColorStop(0, '#1D4ED8');
+    panelGrad.addColorStop(1, '#152E7A');
+    ctx.fillStyle = panelGrad;
+    ctx.fillRect(0, photoH, W, deckBottom - photoH);
+    // Halftone dots fading into the panel's lower right (print texture)
+    ctx.save();
+    ctx.fillStyle = 'rgba(255,255,255,0.16)';
+    for (let r = 0; r < 6; r++) {
+      for (let c = 0; c < 9; c++) {
+        const dx = W - 60 - c * 34;
+        const dy = deckBottom - 120 - r * 30;
+        if (dy < photoH + 40) continue;
+        ctx.beginPath();
+        ctx.arc(dx, dy, 3.2 - r * 0.32, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+
+    // White logo pill overlapping the photo, top-left
+    if (isLogoAuto && isElementActive(s, 'logo')) {
+      ctx.save();
+      ctx.shadowColor = 'rgba(10,14,24,0.35)';
+      ctx.shadowBlur = 20;
+      ctx.shadowOffsetY = 6;
+      ctx.fillStyle = '#FFFFFF';
+      roundRect(ctx, 36, 34, 286, 80, 40);
+      ctx.fill();
+      ctx.restore();
+      drawBrandLogo(ctx, rc, 64, 49, 50, true, false, false);
+    }
+
+    // Red date ribbon, top-right, slightly angled
+    if (isElementActive(s, 'date') && dateText) {
+      ctx.save();
+      ctx.font = `800 22px ${getUiBodyFontStack(s)}`;
+      const rw = ctx.measureText(dateText).width + 48;
+      ctx.translate(W - 36 - rw / 2, 62);
+      ctx.rotate((2 * Math.PI) / 180);
+      ctx.shadowColor = 'rgba(10,14,24,0.35)';
+      ctx.shadowBlur = 16;
+      ctx.shadowOffsetY = 5;
+      ctx.fillStyle = '#C81E1E';
+      ctx.beginPath();
+      ctx.moveTo(-rw / 2 + 14, -27);
+      ctx.lineTo(rw / 2, -27);
+      ctx.lineTo(rw / 2 - 14, 27);
+      ctx.lineTo(-rw / 2, 27);
+      ctx.closePath();
+      ctx.fill();
+      ctx.shadowColor = 'transparent';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(dateText, 0, 1);
+      ctx.restore();
+    }
+
+    // Category badge straddling the seam, left
+    if (isElementActive(s, 'category') && s.categoryPosMode !== 'custom') {
+      drawCategoryBadgeAt(ctx, rc, 48, photoH - 19, false);
+    }
+
+    const footerH = 84;
+    drawEditorialTypography(ctx, rc, {
+      x: 64,
+      y: photoH + 48,
+      maxW: W - 128,
+      maxH: deckBottom - footerH - photoH - 60,
+      align: 'center',
+      isLightBg: false,
+      overrideTextColor: '#FFFFFF',
+      overrideHighlightColor: '#FDE047',
+      overrideSubColor: 'rgba(255,255,255,0.85)',
+      overrideSideBarShow: false,
+    });
+
+    // Footer row inside the panel: date left, pill CTA centre, icons right
+    const footY = deckBottom - footerH;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(52, footY);
+    ctx.lineTo(W - 52, footY);
+    ctx.stroke();
+    ctx.textBaseline = 'middle';
+    if (isElementActive(s, 'date') && dateText) {
+      ctx.font = `600 20px ${getUiBodyFontStack(s)}`;
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.textAlign = 'left';
+      ctx.fillText(dateText, 52, footY + footerH / 2);
+    }
+    if (isElementActive(s, 'footerCta') && (s.footerCta || '').trim()) {
+      ctx.font = `800 21px ${getUiBodyFontStack(s)}`;
+      const cta = s.footerCta.trim();
+      const pw = Math.min(420, ctx.measureText(cta).width + 52);
+      ctx.fillStyle = '#FFFFFF';
+      roundRect(ctx, W / 2 - pw / 2, footY + footerH / 2 - 26, pw, 52, 26);
+      ctx.fill();
+      ctx.fillStyle = '#1D4ED8';
+      ctx.textAlign = 'center';
+      ctx.fillText(truncateText(ctx, cta, pw - 32), W / 2, footY + footerH / 2 + 1);
+    }
+    ctx.restore();
+    if (isElementActive(s, 'socialHandle')) {
+      drawSocialIconsRow(ctx, W - 52 - (4 * 38 - 8), footY + footerH / 2, 'rgba(255,255,255,0.92)', '#1D4ED8', 4);
+    }
+
+    return { handled: true, photoRect, seamY: photoH };
+  }
+
+  /* --------------------------------------------------------------------------
      13. nr_photo_first_split — Photo-First Split (Pinterest pattern 1+2+3)
      Photo fills the top ~58%, a solid headline deck sits below it, and the
      category badge straddles the seam between the two — the card reads
@@ -1442,6 +2343,96 @@ export function renderNewsroomEngine(
      the lower third on a dark scrim. Built for Reels / Shorts covers and
      tall feature cards — not a shrunken front page.
      -------------------------------------------------------------------------- */
+
+  /* Redo batch: Magazine Stack — a true cover: framed full-bleed photo,
+     masthead at the top, a cover line down the left, headline overlapping
+     the lower third. */
+  if (tpl === 'nr_magazine_stack' && s.designVariant === 'redo_magazine') {
+    const padX = 56;
+    const photoRect = { x: 0, y: 0, w: W, h: deckBottom };
+    drawPhotoArea(ctx, rc, 0, 0, W, deckBottom, 0, 'hills');
+
+    const topScrim = ctx.createLinearGradient(0, 0, 0, deckBottom * 0.24);
+    topScrim.addColorStop(0, 'rgba(10, 12, 16, 0.66)');
+    topScrim.addColorStop(1, 'rgba(10, 12, 16, 0)');
+    ctx.fillStyle = topScrim;
+    ctx.fillRect(0, 0, W, deckBottom * 0.24);
+    const botScrim = ctx.createLinearGradient(0, deckBottom * 0.4, 0, deckBottom);
+    botScrim.addColorStop(0, 'rgba(10, 12, 16, 0)');
+    botScrim.addColorStop(0.55, 'rgba(10, 12, 16, 0.6)');
+    botScrim.addColorStop(1, 'rgba(10, 12, 16, 0.95)');
+    ctx.fillStyle = botScrim;
+    ctx.fillRect(0, deckBottom * 0.4, W, deckBottom * 0.6);
+
+    // Cover frame
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(26, 26, W - 52, deckBottom - 52);
+    ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(34, 34, W - 68, deckBottom - 68);
+    ctx.restore();
+
+    if (isLogoAuto && isElementActive(s, 'logo')) {
+      drawBrandLogo(ctx, rc, W / 2 - 142, 46, 60, false, false, true);
+    }
+    if (isElementActive(s, 'date') && dateText) {
+      drawBorderlessDateBadge(ctx, rc, W / 2, 126, 'center', true, false, false);
+    }
+    if (isElementActive(s, 'category') && s.categoryPosMode !== 'custom' && (s.category || '').trim()) {
+      drawCategoryBadgeAt(ctx, rc, padX, 176, false);
+    }
+    drawCreditAuto(padX, Math.round(deckBottom * 0.5));
+
+    // Cover line down the left, like a magazine's inside teasers
+    if (isElementActive(s, 'subhead') && (s.subhead || '').trim()) {
+      const clY = Math.round(deckBottom * 0.36);
+      ctx.save();
+      // Soft dark plate so the cover line stays readable over a bright sky
+      const plate = ctx.createLinearGradient(padX - 18, 0, padX + 470, 0);
+      plate.addColorStop(0, 'rgba(10,12,16,0.52)');
+      plate.addColorStop(1, 'rgba(10,12,16,0)');
+      ctx.fillStyle = plate;
+      ctx.fillRect(padX - 18, clY - 18, 488, 176);
+      ctx.fillStyle = s.highlightColor && isLightHex(s.highlightColor) ? s.highlightColor : '#FACC15';
+      ctx.fillRect(padX, clY, 54, 5);
+      ctx.font = `700 31px ${getUiBodyFontStack(s)}`;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.shadowColor = 'rgba(0,0,0,0.55)';
+      ctx.shadowBlur = 10;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      wrapPlainLines(ctx, s.subhead.trim(), 400).slice(0, 3).forEach((ln, i) => {
+        ctx.fillText(ln, padX, clY + 22 + i * 42);
+      });
+      ctx.restore();
+    }
+
+    const footerTop = drawEditorialFooter(ctx, rc, W, deckBottom, false, '#F5F4F0');
+    const textZoneTop = Math.round(deckBottom * 0.64);
+    if (showAccents) {
+      ctx.fillStyle = s.accentColor;
+      ctx.fillRect(padX, textZoneTop - 30, 76, 7);
+    }
+    drawEditorialTypography(ctx, rc, {
+      x: padX,
+      y: textZoneTop,
+      maxW: W - padX * 2,
+      maxH: Math.max(140, footerTop - textZoneTop - 12),
+      align: 'left',
+      isLightBg: false,
+      overrideTextColor: '#FFFFFF',
+      overrideSubColor: 'rgba(243, 244, 246, 0.88)',
+      overrideHighlightColor: isLightHex(s.highlightColor) ? s.highlightColor : '#FACC15',
+      overrideSubhead: '',
+      overrideSideBarShow: false,
+      anchor: 'top',
+    });
+
+    return { handled: true, photoRect, seamY: null };
+  }
+
   if (tpl === 'nr_magazine_stack') {
     const padX = 48;
     const photoRect = { x: 0, y: 0, w: W, h: deckBottom };
@@ -1503,6 +2494,93 @@ export function renderNewsroomEngine(
      slightly offset accent edge — like a print laid down by hand, not a
      centred box floating in the middle of the card.
      -------------------------------------------------------------------------- */
+
+  /* Redo batch: Kicker Lead — editorial system: kicker row with a long
+     hairline, ghost issue numeral behind the headline, photo pushed right
+     on an accent edge so the page feels laid out by hand. */
+  if (tpl === 'nr_kicker_lead' && s.designVariant === 'redo_kicker') {
+    const padX = 56;
+    ctx.fillStyle = s.bgColor;
+    ctx.fillRect(0, 0, W, deckBottom);
+    overlayPaperGrain(ctx, s, 0, 0, W, deckBottom);
+    ctx.fillStyle = s.accentColor;
+    ctx.fillRect(0, 0, W, 6);
+
+    if (isLogoAuto && isElementActive(s, 'logo')) {
+      drawBrandLogo(ctx, rc, padX, 30, 46, isLightBg, false, false);
+    }
+    if (isElementActive(s, 'date') && dateText) {
+      drawBorderlessDateBadge(ctx, rc, W - padX, 36, 'right', false, isLightBg, true);
+    }
+    ctx.save();
+    ctx.fillStyle = isLightBg ? 'rgba(24,22,18,0.35)' : 'rgba(243,240,232,0.35)';
+    ctx.fillRect(padX, 104, W - padX * 2, 1.5);
+    ctx.restore();
+
+    // Kicker row: accent square + category + hairline running to the edge
+    if (isElementActive(s, 'category') && s.categoryPosMode !== 'custom' && (s.category || '').trim()) {
+      const cat = s.category.trim();
+      ctx.save();
+      ctx.fillStyle = s.accentColor;
+      ctx.fillRect(padX, 132, 15, 15);
+      ctx.font = `800 25px ${getUiBodyFontStack(s)}`;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(cat, padX + 30, 141);
+      const catW = ctx.measureText(cat).width;
+      ctx.fillStyle = isLightBg ? 'rgba(24,22,18,0.3)' : 'rgba(243,240,232,0.3)';
+      ctx.fillRect(padX + 48 + catW, 140, Math.max(0, W - padX - (padX + 48 + catW)), 1.5);
+      interactiveBoxes.category = { x: padX, y: 122, w: catW + 40, h: 36, label: 'ক্যাটাগরি' };
+      ctx.restore();
+    }
+
+    // Ghost issue numeral behind the headline
+    ctx.save();
+    ctx.font = `800 300px ${getUiBodyFontStack(s)}`;
+    ctx.fillStyle = hexToRgba(s.accentColor, 0.09);
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'top';
+    ctx.fillText('০১', W - padX + 16, 150);
+    ctx.restore();
+
+    const footerTop = drawEditorialFooter(ctx, rc, W, deckBottom, isLightBg);
+    const hlTop = 186;
+    const hlZoneH = 336;
+    drawEditorialTypography(ctx, rc, {
+      x: padX,
+      y: hlTop,
+      maxW: W - padX * 2 - 60,
+      maxH: hlZoneH,
+      align: 'left',
+      isLightBg,
+      anchor: 'top',
+    });
+
+    // Photo pushed right, on an offset accent edge; caption under its left
+    const photoTop = hlTop + hlZoneH + 22;
+    const captionH = isElementActive(s, 'credit') && (s.creditText || '').trim() ? 34 : 0;
+    const photoX = padX + 96;
+    const photoW = W - photoX - padX;
+    const photoH = Math.max(180, footerTop - captionH - photoTop - 14);
+    const photoRect = { x: photoX, y: photoTop, w: photoW, h: photoH };
+    if (showFrame) {
+      ctx.fillStyle = hexToRgba(s.accentColor, 0.92);
+      ctx.fillRect(photoX + 12, photoTop + 12, photoW, photoH);
+    }
+    drawPhotoArea(ctx, rc, photoX, photoTop, photoW, photoH, 3, 'campus');
+    if (captionH > 0) {
+      ctx.save();
+      ctx.font = `italic 500 17px ${getUiBodyFontStack(s)}`;
+      ctx.fillStyle = isLightBg ? 'rgba(24,22,18,0.68)' : 'rgba(243,240,232,0.72)';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText(truncateText(ctx, `ছবি: ${s.creditText.trim()}`, photoW), photoX, photoTop + photoH + 8);
+      ctx.restore();
+    }
+
+    return { handled: true, photoRect, seamY: photoTop };
+  }
+
   if (tpl === 'nr_kicker_lead') {
     const padX = isWide ? 56 : 52;
     overlayPaperGrain(ctx, s, 0, 0, W, deckBottom);

@@ -99,6 +99,11 @@ export const TemplateMiniPreview: React.FC<TemplateMiniPreviewProps> = ({
   } = preset;
 
   const isLightBg = isLightHexColor(palette.bg);
+  // Batch-1 designs on a dark card keep a warm dark variant of the bottom
+  // advertisement bar; every other redo design uses the cream ad bar.
+  const darkAdMini = Boolean(
+    preset.designVariant && !preset.designVariant.startsWith('redo2_') && !isLightBg
+  );
   const titlePreview = (sampleHeadline || preset.nameBn).replace(/\*/g, '');
   const rows = (sampleInfoRows && sampleInfoRows.length ? sampleInfoRows : DEFAULT_SAMPLE_ROWS).slice(
     0,
@@ -106,6 +111,299 @@ export const TemplateMiniPreview: React.FC<TemplateMiniPreviewProps> = ({
   );
   const heightCls = compact ? 'h-28 p-2' : 'h-44 p-3';
   const cleanBadge = badgeText.replace(/^[●❝▶⚡🔴✦\s]+/, '').trim() || badgeText;
+
+
+  /* Redo batch (6 sample templates): mini previews that match the new canvas
+     layouts — framed broadsheet, seam split, breaking banner, collage,
+     magazine cover, kicker editorial — each with its own placeholder scene. */
+  const sceneBg: Record<string, string> = {
+    redo_broadsheet: 'linear-gradient(180deg,#8FA3B0 0%,#D9BE96 52%,#4A4238 53%,#3B3630 100%)',
+    redo_seam: 'linear-gradient(180deg,#5E7E96 0%,#E8CFA3 58%,#33484A 59%,#24383A 100%)',
+    redo_dark_bbc: 'linear-gradient(180deg,#05070D 0%,#1A1220 55%,#3A1420 78%,#070709 100%)',
+    redo_torn: 'linear-gradient(180deg,#C9A877 0%,#E6CDA2 45%,#5E4630 46%,#2A1D12 100%)',
+    redo_magazine: 'linear-gradient(180deg,#8FA8B8 0%,#EFDCB8 42%,#55694F 62%,#22301F 100%)',
+    redo_kicker: 'linear-gradient(180deg,#93AEC2 0%,#E9D9B4 55%,#EFE6D2 56%,#5E7350 100%)',
+    redo2_portal: 'linear-gradient(180deg,#7E93A6 0%,#D9BE96 55%,#4A4238 56%,#3B3630 100%)',
+    redo2_clean: 'linear-gradient(180deg,#93AEC2 0%,#E9D9B4 55%,#EFE6D2 56%,#5E7350 100%)',
+    redo2_psd: 'linear-gradient(180deg,#5E7E96 0%,#E8CFA3 58%,#33484A 59%,#24383A 100%)',
+    redo2_split: 'linear-gradient(180deg,#C9A877 0%,#E6CDA2 45%,#5E4630 46%,#2A1D12 100%)',
+    redo2_ticker: 'linear-gradient(180deg,#05070D 0%,#1A1220 55%,#3A1420 78%,#070709 100%)',
+    redo2_quote: 'linear-gradient(160deg,#5A3420 0%,#33200F 55%,#17100B 100%)',
+  };
+  const renderRedoBody = () => {
+    const variant = preset.designVariant || '';
+    const scene = sceneBg[variant];
+    const hl = (
+      <div
+        className={`${compact ? 'text-[9px]' : 'text-[11px]'} font-extrabold leading-snug line-clamp-2 bn-text`}
+        style={{ fontFamily: `'${headlineFont}', sans-serif` }}
+      >
+        {titlePreview}
+      </div>
+    );
+    switch (variant) {
+      case 'redo_broadsheet':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden flex flex-col border px-2 py-1.5" style={{ borderColor: `${palette.text}66` }}>
+            <div className="flex items-center justify-between text-[6.5px] font-bold">
+              <span className="opacity-70">ঢাকা</span>
+              <span className="tracking-widest">ELAKALENS</span>
+              <span style={{ color: palette.accent }}>প্রথম পাতা</span>
+            </div>
+            <div className="mt-1 h-[3px]" style={{ backgroundColor: palette.text }} />
+            <div className="mt-[2px] h-px" style={{ backgroundColor: palette.text }} />
+            <div className="mt-1">{hl}</div>
+            <div className="mt-1 h-6 shrink-0 border" style={{ background: scene, borderColor: `${palette.text}55` }} />
+            <div className="mt-1 grid grid-cols-3 gap-1 border-t pt-1" style={{ borderColor: `${palette.text}44` }}>
+              {rows.map((r, i) => (
+                <div key={i} className="min-w-0">
+                  <div className="text-[6px] font-extrabold truncate" style={{ color: palette.accent }}>{r.label}</div>
+                  <div className="text-[6.5px] font-bold truncate">{r.value}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      case 'redo_seam':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden flex flex-col -mx-3 -mt-3">
+            <div className="relative h-[52%]" style={{ background: scene }}>
+              <span className="absolute top-1.5 left-2 text-[7px] font-extrabold tracking-widest text-white">ELAKALENS</span>
+              <span
+                className="absolute -bottom-2 left-3 z-10 px-1.5 py-0.5 text-[6.5px] font-extrabold text-white bn-text"
+                style={{ backgroundColor: palette.accent }}
+              >
+                {cleanBadge}
+              </span>
+            </div>
+            <div className="relative flex-1 px-3 pt-3.5" style={{ borderLeft: `5px solid ${palette.accent}` }}>
+              {hl}
+              <div className="mt-1 text-[7px] opacity-70 line-clamp-1 bn-text">{sampleSubhead}</div>
+            </div>
+          </div>
+        );
+      case 'redo_dark_bbc':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden flex flex-col -mx-3 -mt-3 bg-[#070709] text-white">
+            <div
+              className="flex items-center justify-between px-2.5 py-1.5"
+              style={{ backgroundColor: palette.accent }}
+            >
+              <span className="text-[10px] font-black tracking-wide">● BREAKING</span>
+              <span className="text-[6.5px] font-extrabold tracking-widest">ELAKALENS</span>
+            </div>
+            <div className="h-[38%]" style={{ background: scene }} />
+            <div className="px-2.5 pt-1.5">
+              <span className="inline-block -skew-x-12 px-1.5 py-0.5 text-[6.5px] font-black text-white" style={{ backgroundColor: palette.accent }}>LIVE</span>
+              <span className="ml-1 inline-block -skew-x-12 bg-white px-1.5 py-0.5 text-[6.5px] font-black text-[#111827] bn-text">{cleanBadge}</span>
+            </div>
+            <div className="px-2.5 pt-1">{hl}</div>
+          </div>
+        );
+      case 'redo_torn':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden">
+            <div className="absolute top-0 left-0 text-[7px] font-extrabold tracking-widest">ELAKALENS</div>
+            <div className="absolute top-3 left-0 w-[88%] -rotate-1 bg-[#FFFDF6] px-2 py-2 shadow-md text-[#1C1712]">
+              <span className="absolute -top-1.5 left-3 h-2.5 w-8 -rotate-6 bg-[#E8C584]/80" />
+              <span
+                className="absolute bottom-1 right-1.5 rotate-3 border px-1 py-px text-[6px] font-extrabold bn-text"
+                style={{ borderColor: palette.accent, color: palette.accent }}
+              >
+                {cleanBadge}
+              </span>
+              {hl}
+              <div className="mt-1 text-[7px] opacity-70 line-clamp-1 bn-text">{sampleSubhead}</div>
+            </div>
+            <div className="absolute bottom-0 right-0 w-[74%] rotate-1 bg-white p-1 pb-2.5 shadow-md">
+              <div className="h-12" style={{ background: scene }} />
+            </div>
+          </div>
+        );
+      case 'redo_magazine':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 text-white" style={{ background: scene }}>
+            <div className="absolute inset-1.5 border border-white/50" />
+            <div className="absolute top-2.5 inset-x-0 text-center text-[9px] font-black tracking-[0.3em]">ELAKALENS</div>
+            <span
+              className="absolute top-8 left-3 px-1.5 py-0.5 text-[6.5px] font-extrabold text-white bn-text"
+              style={{ backgroundColor: palette.accent }}
+            >
+              {cleanBadge}
+            </span>
+            <div className="absolute top-[34%] left-3 w-[55%]">
+              <div className="h-[3px] w-5 bg-[#FACC15]" />
+              <div className="mt-1 text-[7.5px] font-bold leading-snug line-clamp-2 bn-text">{sampleSubhead}</div>
+            </div>
+            <div className="absolute bottom-2 left-3 right-3">
+              <div className="mb-1 h-1 w-6" style={{ backgroundColor: palette.accent }} />
+              {hl}
+            </div>
+          </div>
+        );
+      case 'redo_kicker':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden flex flex-col">
+            <div className="flex items-center justify-between text-[7px] font-extrabold tracking-widest">
+              <span>ELAKALENS</span>
+              <span className="opacity-60 tracking-normal">ঢাকা</span>
+            </div>
+            <div className="mt-1.5 flex items-center gap-1">
+              <span className="h-2 w-2 shrink-0" style={{ backgroundColor: palette.accent }} />
+              <span className="text-[7.5px] font-extrabold bn-text" style={{ color: palette.accent }}>{cleanBadge}</span>
+              <span className="h-px flex-1" style={{ backgroundColor: `${palette.text}44` }} />
+            </div>
+            <div className="relative mt-1">
+              <span className="absolute -top-2 right-0 text-[34px] font-black leading-none" style={{ color: `${palette.accent}1F` }}>০১</span>
+              {hl}
+              <div className="mt-1 text-[7px] opacity-70 line-clamp-1 bn-text">{sampleSubhead}</div>
+            </div>
+            <div className="relative mt-1.5 flex-1 ml-8">
+              <div className="absolute inset-0 translate-x-1 translate-y-1" style={{ backgroundColor: palette.accent }} />
+              <div className="absolute inset-0" style={{ background: scene }} />
+            </div>
+          </div>
+        );
+      /* ---- Redo batch 2 (advertisement bar at the bottom of every card) ---- */
+      case 'redo2_portal':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden flex flex-col -mx-3 -mt-3">
+            <div className="relative h-[54%]" style={{ background: scene }}>
+              <span className="absolute top-1.5 left-2 rounded-full bg-white px-2 py-0.5 text-[6.5px] font-black tracking-widest text-[#14181E]">
+                ELAKALENS
+              </span>
+              <span className="absolute top-1.5 right-2 rotate-2 bg-[#C81E1E] px-1.5 py-0.5 text-[6px] font-extrabold text-white bn-text">
+                আজকের খবর
+              </span>
+              <span
+                className="absolute -bottom-2 left-3 z-10 px-1.5 py-0.5 text-[6.5px] font-extrabold text-white bn-text"
+                style={{ backgroundColor: palette.accent }}
+              >
+                {cleanBadge}
+              </span>
+            </div>
+            <div className="relative flex-1 px-3 pt-3.5 text-center text-white" style={{ background: 'linear-gradient(180deg,#1D4ED8,#152E7A)' }}>
+              {hl}
+              <div className="mt-1.5 flex items-center justify-between border-t border-white/35 pt-1 text-[6px] font-bold">
+                <span className="opacity-80 bn-text">ঢাকা</span>
+                <span className="rounded-full bg-white px-1.5 py-px text-[#1D4ED8] bn-text">{preset.footerCta}</span>
+                <span className="tracking-widest">f ▶ 𝕏</span>
+              </div>
+            </div>
+          </div>
+        );
+      case 'redo2_clean':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden flex flex-col -mx-3 -mt-3 bg-white text-[#14181E]">
+            <div className="relative px-3 pt-2">
+              <span className="text-[6.5px] font-semibold text-[#6B7280] bn-text">ঢাকা, আজ</span>
+              <span className="absolute top-0 right-0 bg-[#C81E1E] px-2.5 py-1 text-[8px] font-black tracking-wide text-white">
+                ELAKA<span className="text-[#FDE047]">LENS</span>
+              </span>
+              <div className="mt-2 flex gap-1.5">
+                <span className="w-[3px] shrink-0 bg-[#C81E1E]" />
+                <div className="min-w-0">
+                  {hl}
+                  <div className="mt-0.5 text-[7px] text-[#5B6470] line-clamp-1 bn-text">{sampleSubhead}</div>
+                </div>
+              </div>
+            </div>
+            <div className="mt-2 flex-1 border-t-[3px] border-[#C81E1E]" style={{ background: scene }} />
+          </div>
+        );
+      case 'redo2_psd':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden flex flex-col -mx-3 -mt-3 bg-white text-[#241712]">
+            <div className="px-2.5 py-2 text-center text-white" style={{ background: 'linear-gradient(135deg,#A63A17,#7C2A10)' }}>
+              <div className="mb-0.5 flex items-center justify-between text-[6px] font-bold">
+                <span className="opacity-85 bn-text">ঢাকা</span>
+                <span className="rounded-full border border-white/70 px-1.5 py-px bn-text">{cleanBadge}</span>
+              </div>
+              {hl}
+            </div>
+            <div className="mx-2.5 mt-2 min-h-0 flex-1 border" style={{ background: scene, borderColor: 'rgba(36,23,18,0.28)' }} />
+            <div className="px-2.5 pb-2 pt-1 text-center">
+              <div className="text-[7px] font-semibold text-[#6B5A4E] line-clamp-1 bn-text">{sampleSubhead}</div>
+              <div className="mt-1 text-[8px] leading-none tracking-[0.4em] text-[#A63A17]">●●●</div>
+              <span className="mt-1 inline-block rounded-full bg-[#A63A17] px-2 py-0.5 text-[6.5px] font-extrabold text-white bn-text">
+                — {preset.footerCta} —
+              </span>
+              <div className="mt-1 flex items-center justify-between text-[6.5px] font-extrabold">
+                <span>elakalens.com</span>
+                <span className="tracking-widest">ELAKALENS</span>
+              </div>
+            </div>
+          </div>
+        );
+      case 'redo2_split':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 text-white" style={{ background: 'linear-gradient(135deg,#0E3527,#061A12)' }}>
+            <div
+              className="absolute inset-y-0 left-0 w-[52%]"
+              style={{ background: scene, clipPath: 'polygon(0 0, 100% 0, 82% 100%, 0 100%)' }}
+            />
+            <div className="relative ml-[54%] flex h-full min-w-0 flex-col px-2 py-2">
+              <span className="inline-block self-start px-1.5 py-0.5 text-[6.5px] font-extrabold text-white bn-text" style={{ backgroundColor: palette.accent }}>
+                {cleanBadge}
+              </span>
+              <div className="mt-1.5">{hl}</div>
+              <div className="mt-1.5 space-y-0.5 border-t border-white/25 pt-1">
+                {rows.map((r, i) => (
+                  <div key={i} className="flex items-center justify-between gap-1 text-[6.5px]">
+                    <span className="truncate opacity-75 bn-text">{r.label}</span>
+                    <span className="shrink-0 font-black text-[#FACC15] bn-text">{r.value}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-auto text-[6.5px] font-extrabold tracking-widest">ELAKALENS</div>
+            </div>
+          </div>
+        );
+      case 'redo2_ticker':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden flex flex-col -mx-3 -mt-3 text-white">
+            <div className="relative h-[50%]" style={{ background: scene }}>
+              <span className="absolute top-1.5 left-2 rounded bg-black/70 px-1.5 py-0.5 text-[6.5px] font-extrabold tracking-widest">
+                ELAKALENS
+              </span>
+              <span className="absolute -bottom-2.5 left-3 z-10 -rotate-2 rounded bg-[#D92638] px-2 py-0.5 text-[8px] font-black bn-text">
+                ● ব্রেকিং নিউজ
+              </span>
+            </div>
+            <div className="relative flex-1 px-3 pt-4 text-center" style={{ background: 'linear-gradient(180deg,#2A070D,#12040A)' }}>
+              {hl}
+            </div>
+            <div className="flex items-center bg-[#D92638] text-[6.5px] font-bold">
+              <span className="bg-[#7F1020] px-2 py-1 font-black bn-text">সর্বশেষ</span>
+              <span className="min-w-0 flex-1 truncate px-1.5 bn-text">{sampleSubhead}</span>
+              <span className="px-2 font-extrabold tracking-widest">ELAKALENS</span>
+            </div>
+          </div>
+        );
+      case 'redo2_quote':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 text-white" style={{ background: scene }}>
+            <span className="absolute top-1.5 left-2.5 text-[6.5px] font-extrabold tracking-widest">ELAKALENS</span>
+            <span className="absolute top-4 left-2 font-serif text-[26px] font-black leading-none text-[#FCD34D]">“</span>
+            <div className="absolute left-2.5 top-[34%] w-[47%]">{hl}</div>
+            <div
+              className="absolute right-2.5 top-[13%] aspect-[3/4] w-[42%] rounded-md border"
+              style={{ background: 'linear-gradient(180deg,#5A3420,#17100B)', borderColor: 'rgba(252,211,77,0.55)' }}
+            >
+              <span className="absolute left-1/2 top-[16%] h-5 w-5 -translate-x-1/2 rounded-full bg-[#0F0A06]" />
+              <span className="absolute bottom-0 left-1/2 h-[46%] w-[86%] -translate-x-1/2 rounded-t-full bg-[#0F0A06]" />
+            </div>
+            <div className="absolute bottom-2 right-2.5 text-right">
+              <div className="text-[7.5px] font-extrabold bn-text">{sampleSubhead}</div>
+              <div className="text-[6.5px] font-bold text-[#FCD34D] bn-text">{cleanBadge}</div>
+            </div>
+            <div className="absolute bottom-2 left-2.5 text-[6.5px] font-extrabold">elakalens.com</div>
+          </div>
+        );
+      default:
+        return null;
+    }
+  };
 
   const renderBody = () => {
     switch (baseRendererId) {
@@ -1108,8 +1406,37 @@ export const TemplateMiniPreview: React.FC<TemplateMiniPreviewProps> = ({
         <MiniCornerMarks styleType={cornerFrameStyle} color={palette.accent} compact={compact} />
       )}
 
-      {renderBody()}
+      {preset.designVariant ? renderRedoBody() : renderBody()}
 
+      {preset.designVariant ? (
+        /* Advertisement bar (all 12 redo designs): cream field — warm dark
+           on batch-1 dark cards — dashed ad frame, 'বিজ্ঞাপন' label; reads
+           as paid space at the bottom, not house branding. */
+        <div
+          className="relative z-10 mt-1.5 flex items-center gap-1.5 px-2 py-1.5 -mx-3 -mb-3"
+          style={{
+            backgroundColor: darkAdMini ? '#211407' : '#FFF6E0',
+            borderTop: `3px solid ${darkAdMini ? '#F59E0B' : '#B45309'}`,
+            color: darkAdMini ? '#FFF3D6' : '#2A1D08',
+          }}
+        >
+          <span
+            className="pointer-events-none absolute inset-1 border border-dashed"
+            style={{ borderColor: darkAdMini ? 'rgba(245,158,11,0.65)' : 'rgba(180,83,9,0.55)' }}
+          />
+          <span className="relative flex h-4 w-4 shrink-0 items-center justify-center rounded text-[7px] font-black text-white" style={{ backgroundColor: palette.accent }}>
+            আ
+          </span>
+          <span className="relative min-w-0 flex-1">
+            <span className="inline-block rounded-full bg-[#B45309] px-1.5 text-[6px] font-black leading-[1.5] text-white bn-text">বিজ্ঞাপন</span>
+            <span className="block truncate text-[7.5px] font-extrabold leading-tight bn-text">আপনার প্রতিষ্ঠানের বিজ্ঞাপন দিন</span>
+          </span>
+          <span className="relative shrink-0 rounded-full px-1.5 py-0.5 text-[6px] font-black text-white" style={{ backgroundColor: palette.accent }}>
+            017XX-XXXXXX
+          </span>
+        </div>
+      ) : (
+      <>
       {/* Quiet Editorial Footer Strip */}
       <div
         className={`relative z-10 pt-1 mt-1 border-t flex items-center justify-between ${compact ? 'text-[6.5px]' : 'text-[8px]'} opacity-85`}
@@ -1139,6 +1466,8 @@ export const TemplateMiniPreview: React.FC<TemplateMiniPreviewProps> = ({
           {preset.footerCta}
         </span>
       </div>
+      </>
+      )}
     </div>
   );
 };

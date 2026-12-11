@@ -2000,6 +2000,7 @@ export default function App() {
     setState((prev) => ({
       ...prev,
       template: templateId,
+      designVariant: null,
       customWidth: null,
       customHeight: null,
     }));
@@ -2535,7 +2536,7 @@ export default function App() {
               state={state}
               onSetDragMode={handleSetDragMode}
               onActivateCustomBuilder={() => {
-                updateState({ template: 'custom_builder' });
+                updateState({ template: 'custom_builder', designVariant: null });
                 showToast('কাস্টম বিল্ডার মোড চালু হয়েছে।');
               }}
               onResetAllCustomPositions={handleResetAllCustomPositions}
@@ -2544,10 +2545,10 @@ export default function App() {
               onDeleteSavedPreset={handleDeleteSavedPreset}
               onSaveCustomLayoutPreset={handleSaveCustomLayoutPreset}
               onSetCustomPhotoLayout={(layout: CustomPhotoLayout) =>
-                updateState({ template: 'custom_builder', customPhotoLayout: layout })
+                updateState({ template: 'custom_builder', designVariant: null, customPhotoLayout: layout })
               }
               onUpdateCustomBuilderField={(patch) =>
-                updateState({ template: 'custom_builder', ...patch })
+                updateState({ template: 'custom_builder', designVariant: null, ...patch })
               }
               onSetLogoPosition={(pos: LogoPos) => updateState({ logoPos: pos })}
               onSetElementPosMode={(el, mode: PosMode) => {

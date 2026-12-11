@@ -153,7 +153,6 @@ export const TabSponsors: React.FC<TabSponsorsProps> = ({
               </button>
             ))}
           </div>
-
           <div className="grid grid-cols-2 gap-2.5">
             <div className="bg-desk border border-hairline rounded-xl p-3">
               <div className="flex justify-between text-xs text-inkMuted mb-1 bn-text">

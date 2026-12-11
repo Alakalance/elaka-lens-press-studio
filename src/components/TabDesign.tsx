@@ -212,7 +212,7 @@ export const TabDesign: React.FC<TabDesignProps> = ({
                     onClick={() =>
                       onApplyCatalogPreset
                         ? onApplyCatalogPreset(preset)
-                        : onUpdateState({ template: preset.baseRendererId })
+                        : onUpdateState({ template: preset.baseRendererId, designVariant: null })
                     }
                     className={`flex flex-col text-left p-2 rounded-xl border transition cursor-pointer ${
                       active
@@ -251,7 +251,7 @@ export const TabDesign: React.FC<TabDesignProps> = ({
                 <button
                   key={t.id}
                   type="button"
-                  onClick={() => onUpdateState({ template: t.id })}
+                  onClick={() => onUpdateState({ template: t.id, designVariant: null })}
                   className={`flex items-start gap-2 text-left p-2.5 rounded-xl border transition cursor-pointer ${
                     active
                       ? 'border-[#00B8FF] bg-elevated shadow-sm'

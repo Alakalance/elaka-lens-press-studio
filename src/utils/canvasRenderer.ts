@@ -82,7 +82,11 @@ export function renderPressCanvas(
   ctx.scale(scaleX, scaleY);
 
   const activeSponsor = resolveActiveSponsor(state);
-  const spPos = state.sponsorPos || 'bottom';
+  // Advertisements live at the bottom of the card. A leftover left/right
+  // position (from an older saved design) falls back to the bottom dock so
+  // the sponsor never silently disappears.
+  const spPosRaw = state.sponsorPos || 'bottom';
+  const spPos = spPosRaw === 'left' || spPosRaw === 'right' ? 'bottom' : spPosRaw;
   const sponsorH = activeSponsor
     ? Math.max(72, Math.min(220, Number(state.sponsorHeight) || 134))
     : 0;

@@ -111,6 +111,7 @@ interface CuratedPresetSeed {
   subheadAboveHeadline?: boolean;
   headlineSize?: number;
   badgeShape?: ShapeStyle;
+  designVariant?: string;
 }
 
 const PALETTE_BY_NAME = Object.fromEntries(
@@ -135,7 +136,7 @@ const CURATED_SEEDS: CuratedPresetSeed[] = [
     baseRendererId: 'nr_seam_overlap_card',
     aspectRatio: '4:5',
     paletteName: 'Archival Chalk',
-    headlineFont: 'Noto Serif Bengali',
+    headlineFont: 'Hind Siliguri',
     lineHeight: 1.22,
     paperGrain: 45,
     headlineSize: 58,
@@ -147,7 +148,8 @@ const CURATED_SEEDS: CuratedPresetSeed[] = [
     showHeadlineSideBar: false,
     showCornerFrame: false,
     showQr: true,
-    showSponsor: false,
+    showSponsor: true,
+    designVariant: 'redo_seam',
     headlineAlign: 'center',
     photoShape: 'rounded',
     showTopBorder: true,
@@ -204,7 +206,8 @@ const CURATED_SEEDS: CuratedPresetSeed[] = [
     showHeadlineSideBar: false,
     showCornerFrame: false,
     showQr: false,
-    showSponsor: false,
+    showSponsor: true,
+    designVariant: 'redo_broadsheet',
     headlineAlign: 'left',
     photoShape: 'sharp',
     showTopBorder: false,
@@ -222,7 +225,7 @@ const CURATED_SEEDS: CuratedPresetSeed[] = [
     baseRendererId: 'nr_quote_floating_portrait',
     aspectRatio: '4:5',
     paletteName: 'Espresso Monograph',
-    headlineFont: 'Noto Serif Bengali',
+    headlineFont: 'Galada',
     lineHeight: 1.32,
     paperGrain: 50,
     headlineSize: 56,
@@ -233,7 +236,8 @@ const CURATED_SEEDS: CuratedPresetSeed[] = [
     showHeadlineSideBar: false,
     showCornerFrame: false,
     showQr: false,
-    showSponsor: false,
+    showSponsor: true,
+    designVariant: 'redo2_quote',
     headlineAlign: 'left',
     photoShape: 'circle',
     showTopBorder: false,
@@ -336,7 +340,7 @@ const CURATED_SEEDS: CuratedPresetSeed[] = [
     baseRendererId: 'nr_top_headline_framed',
     aspectRatio: '1:1',
     paletteName: 'Nocturne Navy',
-    headlineFont: 'Mina',
+    headlineFont: 'Noto Sans Bengali',
     lineHeight: 1.20,
     paperGrain: 45,
     headlineSize: 60,
@@ -345,10 +349,11 @@ const CURATED_SEEDS: CuratedPresetSeed[] = [
     badgeText: 'জাতীয় ডেস্ক',
     footerCta: 'মূল রিপোর্ট কমেন্টে',
     showHeadlineSideBar: false,
-    showCornerFrame: true,
+    showCornerFrame: false,
     showQr: false,
-    showSponsor: false,
-    headlineAlign: 'center',
+    showSponsor: true,
+    designVariant: 'redo2_clean',
+    headlineAlign: 'left',
     photoShape: 'rounded',
     showTopBorder: true,
     sampleHeadline: 'বিদ্যুৎ ও জ্বালানি খাতে নবায়নযোগ্য শক্তির লক্ষ্যমাত্রা নির্ধারণ',
@@ -451,7 +456,7 @@ const CURATED_SEEDS: CuratedPresetSeed[] = [
     baseRendererId: 'nr_top_headline_framed',
     aspectRatio: '4:5',
     paletteName: 'Terracotta Print',
-    headlineFont: 'Hind Siliguri',
+    headlineFont: 'Alkatra',
     lineHeight: 1.20,
     paperGrain: 50,
     headlineSize: 60,
@@ -463,6 +468,7 @@ const CURATED_SEEDS: CuratedPresetSeed[] = [
     showCornerFrame: false,
     showQr: false,
     showSponsor: true,
+    designVariant: 'redo2_psd',
     headlineAlign: 'center',
     photoShape: 'rounded',
     showTopBorder: true,
@@ -549,7 +555,8 @@ const CURATED_SEEDS: CuratedPresetSeed[] = [
     showHeadlineSideBar: true,
     showCornerFrame: false,
     showQr: false,
-    showSponsor: false,
+    showSponsor: true,
+    designVariant: 'redo2_ticker',
     headlineAlign: 'left',
     photoShape: 'rounded',
     showTopBorder: false,
@@ -638,6 +645,7 @@ const CURATED_SEEDS: CuratedPresetSeed[] = [
     showCornerFrame: false,
     showQr: false,
     showSponsor: true,
+    designVariant: 'redo2_split',
     headlineAlign: 'left',
     photoShape: 'sharp',
     showTopBorder: false,
@@ -1678,7 +1686,7 @@ const CURATED_SEEDS: CuratedPresetSeed[] = [
     baseRendererId: 'nr_photo_first_split',
     aspectRatio: '4:5',
     paletteName: 'Marigold Ink',
-    headlineFont: 'Anek Bangla',
+    headlineFont: 'Mina',
     lineHeight: 1.18,
     paperGrain: 40,
     photoGrade: 'warm_press',
@@ -1691,7 +1699,8 @@ const CURATED_SEEDS: CuratedPresetSeed[] = [
     showHeadlineSideBar: false,
     showCornerFrame: false,
     showQr: false,
-    showSponsor: false,
+    showSponsor: true,
+    designVariant: 'redo2_portal',
     headlineAlign: 'left',
     photoShape: 'sharp',
     showTopBorder: false,
@@ -1736,7 +1745,7 @@ const CURATED_SEEDS: CuratedPresetSeed[] = [
     usageNoteBn: 'রিলস ও শর্টস কভারে ম্যাগাজিনের মতো লম্বা ফিচার কার্ড।',
     baseRendererId: 'nr_magazine_stack',
     aspectRatio: '9:16',
-    paletteName: 'Espresso Monograph',
+    paletteName: 'Midnight Rickshaw',
     headlineFont: 'Atma',
     lineHeight: 1.24,
     paperGrain: 35,
@@ -1749,7 +1758,8 @@ const CURATED_SEEDS: CuratedPresetSeed[] = [
     showHeadlineSideBar: true,
     showCornerFrame: false,
     showQr: false,
-    showSponsor: false,
+    showSponsor: true,
+    designVariant: 'redo_magazine',
     headlineAlign: 'left',
     photoShape: 'sharp',
     showTopBorder: false,
@@ -1819,7 +1829,7 @@ const CURATED_SEEDS: CuratedPresetSeed[] = [
     usageNoteBn: 'জাতীয় গুরুত্বপূর্ণ প্রতিবেদনে সম্পাদকীয় কিকার-ধাঁচের উপস্থাপনা।',
     baseRendererId: 'nr_kicker_lead',
     aspectRatio: '4:5',
-    paletteName: 'Archival Chalk',
+    paletteName: 'Monsoon Slate',
     headlineFont: 'Noto Serif Bengali',
     lineHeight: 1.12,
     paperGrain: 55,
@@ -1833,7 +1843,8 @@ const CURATED_SEEDS: CuratedPresetSeed[] = [
     showHeadlineSideBar: false,
     showCornerFrame: false,
     showQr: false,
-    showSponsor: false,
+    showSponsor: true,
+    designVariant: 'redo_kicker',
     headlineAlign: 'left',
     photoShape: 'sharp',
     showTopBorder: true,
@@ -2139,7 +2150,8 @@ const CURATED_SEEDS: CuratedPresetSeed[] = [
     showHeadlineSideBar: false,
     showCornerFrame: false,
     showQr: false,
-    showSponsor: false,
+    showSponsor: true,
+    designVariant: 'redo_torn',
     headlineAlign: 'center',
     photoShape: 'sharp',
     showTopBorder: false,
@@ -2858,7 +2870,8 @@ const CURATED_SEEDS: CuratedPresetSeed[] = [
     showHeadlineSideBar: false,
     showCornerFrame: false,
     showQr: false,
-    showSponsor: false,
+    showSponsor: true,
+    designVariant: 'redo_dark_bbc',
     headlineAlign: 'left',
     photoShape: 'sharp',
     showTopBorder: false,
@@ -4256,6 +4269,7 @@ export const TEMPLATE_CATALOG: CatalogTemplatePreset[] = CURATED_SEEDS.map((seed
     subheadAboveHeadline: seed.subheadAboveHeadline,
     headlineSize: seed.headlineSize,
     badgeShape: seed.badgeShape,
+    designVariant: seed.designVariant,
   };
 });
 
@@ -4326,8 +4340,69 @@ export function applyCatalogPresetToState(
 
   const isPrevDefaultSubhead = !prev.subhead?.trim() || DEFAULT_SUBHEADS.has(prev.subhead);
 
+  // Redo-batch presets carry a bespoke layout identity and a designed
+  // advertisement bar pinned to the bottom of the card (companies advertise
+  // there, so the place is part of the design, not an afterthought). Other
+  // presets keep whatever sponsor settings the user already has.
+  const redoSponsorHeight: Record<string, number> = {
+    redo_broadsheet: 132,
+    redo_seam: 136,
+    redo_dark_bbc: 128,
+    redo_torn: 136,
+    redo_magazine: 150,
+    redo_kicker: 132,
+    // Batch 2 bottom advertisement bars are deliberately generous.
+    redo2_portal: 150,
+    redo2_clean: 142,
+    redo2_psd: 142,
+    redo2_split: 142,
+    redo2_ticker: 142,
+    redo2_quote: 142,
+  };
+  const isRedo = Boolean(preset.designVariant);
+  const isRedo2 = Boolean(preset.designVariant?.startsWith('redo2_'));
+  // Redo slots are advertisement places, so show the placeholder ad sponsor
+  // ('আপনার প্রতিষ্ঠানের বিজ্ঞাপন দিন' + phone) instead of house branding —
+  // only while that untouched default still exists; a user who customised
+  // their sponsors keeps their own selection.
+  const placeholderAd = isRedo
+    ? prev.sponsors.find((sp) => sp.id === 'sp_default_2')
+    : undefined;
+  // Batch 2 layouts are alignment-specific (centred portal/ticker/psd,
+  // left-aligned clean/split/quote); pin the alignment at apply time so the
+  // design renders as drawn. The user can still change it in the editor.
+  const redo2Align: Record<string, 'left' | 'center'> = {
+    redo2_portal: 'center',
+    redo2_clean: 'left',
+    redo2_psd: 'center',
+    redo2_split: 'left',
+    redo2_ticker: 'center',
+    redo2_quote: 'left',
+  };
+  const designAlign = isRedo2
+    ? redo2Align[preset.designVariant as string] ?? preset.headlineAlign
+    : preset.headlineAlign;
+  // Redo layouts draw the category as part of the design (kicker row, seam
+  // badge, stamp, dual pills), so seed it from the preset's badge label
+  // instead of leaving the previous card's category on the new design.
+  // Broadsheet keeps the existing category as its dateline section name.
+  const redoCategory: Record<string, string> = {
+    redo_seam: 'প্রধান সংবাদ',
+    redo_dark_bbc: 'জাতীয়',
+    redo_torn: 'নাগরিক সংবাদ',
+    redo_magazine: 'ফিচার',
+    redo_kicker: 'জাতীয় প্রতিবেদন',
+    redo2_portal: 'আজকের খবর',
+    redo2_clean: 'জাতীয়',
+    redo2_psd: 'স্থানীয় আপডেট',
+    redo2_split: 'ক্রিকেট ডেস্ক',
+    redo2_ticker: 'ব্রেকিং নিউজ',
+    redo2_quote: 'অর্থনীতিবিদ',
+  };
+
   return {
     ...prev,
+    designVariant: preset.designVariant ?? null,
     template: preset.baseRendererId,
     aspectRatio: preset.aspectRatio,
     proCleanBgMode: isProABBase ? true : false,
@@ -4350,11 +4425,28 @@ export function applyCatalogPresetToState(
       preset.cornerFrameStyle === 'none' ? prev.cornerFrameStyle : preset.cornerFrameStyle,
     showQr: preset.showQr,
     sponsorEnabled: preset.showSponsor,
-    textAlign: preset.headlineAlign,
-    cardAlignOverride: preset.headlineAlign,
+    ...(placeholderAd ? { selectedSponsorId: placeholderAd.id } : {}),
+    ...(isRedo
+      ? {
+          // Advertisements sit at the bottom, full width, on every redo
+          // design — no side rails.
+          sponsorPos: 'bottom' as const,
+          sponsorHeight: redoSponsorHeight[preset.designVariant as string] ?? 136,
+          sponsorWidthPct: 100,
+          sponsorRadius: 0,
+          sponsorShowLogo: true,
+          sponsorShowPrefix: true,
+          sponsorShowCtaBtn: true,
+        }
+      : {}),
+    textAlign: designAlign,
+    cardAlignOverride: designAlign,
     photoFrameRadiusOverride,
     showTopBorder: preset.showTopBorder !== undefined ? preset.showTopBorder : prev.showTopBorder,
     breakingBadgeText: preset.badgeText,
+    ...(isRedo && redoCategory[preset.designVariant as string]
+      ? { category: redoCategory[preset.designVariant as string] }
+      : {}),
     footerCta: preset.footerCta,
     infoRows: preset.sampleInfoRows
       ? preset.sampleInfoRows.map((row) => ({ ...row }))

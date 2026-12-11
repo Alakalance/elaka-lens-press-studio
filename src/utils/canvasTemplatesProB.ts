@@ -13,6 +13,7 @@ import {
   truncateText,
 } from './canvasHelpers';
 import {
+  drawBorderlessDateBadge,
   drawBrandLogo,
   drawEditorialTypography,
   drawInsetCircularPhoto,
@@ -20,6 +21,7 @@ import {
   drawPhotoCredit,
   drawQrBox,
   getQrWidgetHeight,
+  getUiBodyFontStack,
   overlayPaperGrain,
   type RenderContext,
 } from './canvasDrawParts';
@@ -446,6 +448,152 @@ export function renderProTemplateB(
       ctx.restore();
     }
     return { handled: true, photoRect: pBox, seamY };
+  }
+
+
+  /* Redo batch: Dark BBC Breaking — hard TV anchor: a red BREAKING banner
+     locked to the top of the card, night-city photo under it, black deck
+     with dual pills and a huge left-aligned headline. */
+  if (tpl === 'dark_bbc_breaking' && s.designVariant === 'redo_dark_bbc') {
+    ctx.fillStyle = '#070709';
+    ctx.fillRect(0, 0, W, deckBottom);
+
+    // Top breaking banner
+    const bannerH = 92;
+    ctx.fillStyle = s.accentColor;
+    ctx.fillRect(0, 0, W, bannerH);
+    ctx.fillStyle = 'rgba(0,0,0,0.28)';
+    ctx.fillRect(0, bannerH, W, 4);
+    const brkTxt = (s.breakingBadgeText || '').replace(/^●\s*/, '').trim() || 'BREAKING';
+    ctx.save();
+    ctx.textBaseline = 'middle';
+    if (isElementActive(s, 'breakingBadge')) {
+      // Pulsing-style LIVE dot (static) + BREAKING wordmark
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(58, bannerH / 2, 13, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = s.accentColor;
+      ctx.beginPath();
+      ctx.arc(58, bannerH / 2, 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.font = `800 44px ${getUiBodyFontStack(s)}`;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'left';
+      ctx.fillText(truncateText(ctx, brkTxt.toUpperCase(), W * 0.52), 88, bannerH / 2 + 2);
+      interactiveBoxes.breakingBadge = { x: 40, y: 14, w: 420, h: bannerH - 28, label: 'ব্রেকিং / টপ ব্যাজ' };
+    }
+    ctx.restore();
+    if (isLogoAuto && isElementActive(s, 'logo')) {
+      drawBrandLogo(ctx, rc, W - 48, 22, 48, false, true, true);
+    }
+
+    // Night-city photo under the banner
+    const photoTop = bannerH + 4;
+    const photoH = Math.round((deckBottom - photoTop) * 0.5);
+    const photoRect = { x: 0, y: photoTop, w: W, h: photoH };
+    drawPhotoArea(ctx, rc, 0, photoTop, W, photoH, 0, 'night');
+    const fade = ctx.createLinearGradient(0, photoTop + photoH * 0.45, 0, photoTop + photoH);
+    fade.addColorStop(0, 'rgba(7,7,9,0)');
+    fade.addColorStop(1, 'rgba(7,7,9,0.92)');
+    ctx.fillStyle = fade;
+    ctx.fillRect(0, photoTop + photoH * 0.45, W, photoH * 0.55);
+    if (isElementActive(s, 'date') && dateText) {
+      drawBorderlessDateBadge(ctx, rc, W - 48, photoTop + 22, 'right', true, false, false);
+    }
+    drawPhotoCreditAuto(48, photoTop + photoH - 60);
+
+    // Black deck: dual pills, headline, footer row
+    const padX = 56;
+    const deckY = photoTop + photoH;
+    ctx.fillStyle = '#070709';
+    ctx.fillRect(0, deckY, W, deckBottom - deckY);
+    ctx.fillStyle = s.accentColor;
+    ctx.fillRect(0, deckY, W, 5);
+
+    const pillY = deckY + 30;
+    const pillH = 46;
+    let pillX = padX;
+    ctx.save();
+    ctx.textBaseline = 'middle';
+    const drawPill = (text: string, bg: string, fg: string, key: string) => {
+      ctx.font = `800 25px ${getUiBodyFontStack(s)}`;
+      const pw = Math.min(W - padX * 2, ctx.measureText(text).width + 44);
+      ctx.fillStyle = bg;
+      ctx.beginPath();
+      ctx.moveTo(pillX, pillY);
+      ctx.lineTo(pillX + pw, pillY);
+      ctx.lineTo(pillX + pw - 14, pillY + pillH);
+      ctx.lineTo(pillX - 14, pillY + pillH);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = fg;
+      ctx.textAlign = 'center';
+      ctx.fillText(truncateText(ctx, text, pw - 30), pillX + pw / 2 - 7, pillY + pillH / 2 + 1);
+      interactiveBoxes[key] = { x: pillX, y: pillY, w: pw, h: pillH, label: key };
+      pillX += pw + 16;
+    };
+    if (isElementActive(s, 'breakingBadge')) drawPill('LIVE', s.accentColor, '#FFFFFF', 'breakingBadge');
+    const catTxt =
+      isElementActive(s, 'category') && s.categoryPosMode !== 'custom' ? (s.category || '').trim() : '';
+    if (catTxt) drawPill(catTxt, '#FFFFFF', '#111827', 'category');
+    if (showAccents) {
+      ctx.fillStyle = s.accentColor;
+      for (let d = 0; d < 3; d++) {
+        ctx.beginPath();
+        ctx.arc(W - padX - 64 + d * 32, pillY + pillH / 2, 10, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+
+    const botAreaY = deckBottom - 104;
+    drawEditorialTypography(ctx, rc, {
+      x: padX,
+      y: pillY + pillH + 24,
+      maxW: W - padX * 2,
+      maxH: Math.max(110, botAreaY - (pillY + pillH) - 36),
+      align: 'left',
+      isLightBg: false,
+      overrideTextColor: '#FFFFFF',
+      overrideSubColor: 'rgba(255,255,255,0.82)',
+      overrideHighlightColor: '#FACC15',
+      overrideSideBarShow: false,
+      anchor: 'top',
+    });
+
+    ctx.save();
+    const btnH = 44;
+    if (isElementActive(s, 'footerCta') && s.footerCtaPosMode !== 'custom' && (s.footerCta || '').trim()) {
+      const ctaStr = s.footerCta.trim();
+      ctx.font = `700 22px ${getUiBodyFontStack(s)}`;
+      const b1W = Math.max(230, ctx.measureText(ctaStr).width + 56);
+      ctx.fillStyle = s.accentColor;
+      roundRect(ctx, padX, botAreaY, b1W, btnH, btnH / 2);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(ctaStr, padX + b1W / 2, botAreaY + btnH / 2 + 1);
+      interactiveBoxes.footerCta = { x: padX, y: botAreaY, w: b1W, h: btnH, label: 'বিস্তারিত কমেন্টে' };
+    }
+    if (isElementActive(s, 'domain') && s.domainPosMode !== 'custom' && (s.domainText || '').trim()) {
+      const srcStr = `${s.cardLang === 'en' ? 'Source : ' : 'সূত্র : '}${s.domainText.trim().replace(/^www\./i, '')}`;
+      ctx.font = `600 22px ${getUiBodyFontStack(s)}`;
+      const b2W = Math.max(300, ctx.measureText(srcStr).width + 56);
+      const b2X = W - padX - b2W;
+      ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+      ctx.lineWidth = 1.5;
+      roundRect(ctx, b2X, botAreaY, b2W, btnH, btnH / 2);
+      ctx.stroke();
+      ctx.fillStyle = '#F3F4F6';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(truncateText(ctx, srcStr, b2W - 28), b2X + b2W / 2, botAreaY + btnH / 2 + 1);
+      interactiveBoxes.domain = { x: b2X, y: botAreaY, w: b2W, h: btnH, label: 'ওয়েবসাইট' };
+    }
+    ctx.restore();
+    return { handled: true, photoRect, seamY: deckY };
   }
 
   if (tpl === 'dark_bbc_breaking') {
@@ -1496,6 +1644,156 @@ export function renderProTemplateB(
       ctx.restore();
     }
     return { handled: true, photoRect: pBox, seamY };
+  }
+
+
+  /* Redo batch: Torn Paper Collage — a hand-made collage: rotated torn
+     headline paper with tape strips and a category stamp, crowd photo
+     pinned bottom-right like a print. */
+  if (tpl === 'torn_paper_collage' && s.designVariant === 'redo_torn') {
+    // Warm paper ground with grain
+    ctx.fillStyle = s.bgColor;
+    ctx.fillRect(0, 0, W, deckBottom);
+    overlayPaperGrain(ctx, s, 0, 0, W, deckBottom);
+    // Faint desk grid, like graph paper under the collage
+    ctx.save();
+    ctx.strokeStyle = isLightBg ? 'rgba(90,64,40,0.10)' : 'rgba(255,255,255,0.07)';
+    ctx.lineWidth = 1;
+    for (let gx = 56; gx < W; gx += 56) {
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, deckBottom); ctx.stroke();
+    }
+    for (let gy = 56; gy < deckBottom; gy += 56) {
+      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+    }
+    ctx.restore();
+
+    if (isLogoAuto && isElementActive(s, 'logo')) {
+      drawBrandLogo(ctx, rc, 48, 34, 48, isLightBg, false, false);
+    }
+    if (isElementActive(s, 'date') && dateText) {
+      drawBorderlessDateBadge(ctx, rc, W - 48, 40, 'right', false, isLightBg, true);
+    }
+
+    // Photo print pinned bottom-right, slight rotation, white border
+    const printW = Math.round(W * 0.70);
+    const printH = Math.round(deckBottom * 0.42);
+    const printX = W - printW - 36;
+    const printY = deckBottom - printH - 44;
+    const photoRect = { x: printX + 16, y: printY + 16, w: printW - 32, h: printH - 84 };
+    ctx.save();
+    ctx.translate(printX + printW / 2, printY + printH / 2);
+    ctx.rotate(0.016);
+    ctx.translate(-(printX + printW / 2), -(printY + printH / 2));
+    ctx.shadowColor = 'rgba(40,26,14,0.35)';
+    ctx.shadowBlur = 26;
+    ctx.shadowOffsetY = 10;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(printX, printY, printW, printH);
+    ctx.shadowColor = 'transparent';
+    ctx.restore();
+    drawPhotoArea(ctx, rc, photoRect.x, photoRect.y, photoRect.w, photoRect.h, 2, 'crowd');
+    if (isElementActive(s, 'credit') && (s.creditText || '').trim()) {
+      ctx.save();
+      ctx.font = `italic 600 19px ${getUiBodyFontStack(s)}`;
+      ctx.fillStyle = '#4A4034';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(
+        truncateText(ctx, `ছবি: ${s.creditText.trim()}`, printW - 60),
+        printX + printW / 2,
+        printY + printH - 34
+      );
+      ctx.restore();
+    }
+
+    // Torn headline paper, rotated the other way, taped at the corners
+    const tpX = 56;
+    const tpY = 128;
+    const tpW = W - 150;
+    const tpH = Math.round(deckBottom * 0.4);
+    ctx.save();
+    ctx.translate(tpX + tpW / 2, tpY + tpH / 2);
+    ctx.rotate(-0.021);
+    ctx.translate(-(tpX + tpW / 2), -(tpY + tpH / 2));
+    ctx.shadowColor = 'rgba(40,26,14,0.32)';
+    ctx.shadowBlur = 24;
+    ctx.shadowOffsetY = 9;
+    ctx.fillStyle = '#FFFDF6';
+    ctx.beginPath();
+    const jag = (i: number) => ((i * 37) % 11) - 5;
+    ctx.moveTo(tpX, tpY + 6);
+    for (let x = tpX, i = 0; x <= tpX + tpW; x += 34, i++) ctx.lineTo(x, tpY + 6 + jag(i));
+    ctx.lineTo(tpX + tpW, tpY + tpH - 6);
+    for (let x = tpX + tpW, i = 0; x >= tpX; x -= 30, i++) ctx.lineTo(x, tpY + tpH - 6 + jag(i + 3));
+    ctx.closePath();
+    ctx.fill();
+    ctx.shadowColor = 'transparent';
+    // Tape strips
+    ctx.fillStyle = 'rgba(232,197,132,0.82)';
+    [[tpX + 34, tpY - 14, -0.5], [tpX + tpW - 150, tpY - 16, 0.42]].forEach(([tx, ty, rot]) => {
+      ctx.save();
+      ctx.translate(tx + 58, ty + 15);
+      ctx.rotate(rot);
+      ctx.fillRect(-58, -15, 116, 30);
+      ctx.restore();
+    });
+    // Category stamp, outlined and tilted, top-right of the paper
+    const catTxt =
+      isElementActive(s, 'category') && s.categoryPosMode !== 'custom' ? (s.category || '').trim() : '';
+    if (catTxt) {
+      ctx.save();
+      ctx.translate(tpX + tpW - 128, tpY + tpH - 54);
+      ctx.rotate(0.09);
+      ctx.font = `800 23px ${getUiBodyFontStack(s)}`;
+      const sw = ctx.measureText(catTxt).width + 36;
+      ctx.strokeStyle = s.accentColor;
+      ctx.lineWidth = 3;
+      roundRect(ctx, -sw / 2, -24, sw, 48, 6);
+      ctx.stroke();
+      ctx.fillStyle = s.accentColor;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(catTxt, 0, 1);
+      ctx.restore();
+      interactiveBoxes.category = { x: tpX + tpW - 128 - sw / 2, y: tpY + tpH - 78, w: sw, h: 48, label: 'ক্যাটাগরি' };
+    }
+    drawEditorialTypography(ctx, rc, {
+      x: tpX + 44,
+      y: tpY + 58,
+      maxW: tpW - 88,
+      maxH: tpH - 96,
+      align: 'left',
+      isLightBg: true,
+      overrideTextColor: '#1C1712',
+      overrideSubColor: 'rgba(28,23,18,0.72)',
+      overrideHighlightColor: '#F5C518',
+      overrideSideBarShow: false,
+      overrideHighlightStyle: 'marker',
+      anchor: 'top',
+    });
+    ctx.restore();
+
+    // Footer CTA as a marker underline note, bottom-left on the desk
+    if (isElementActive(s, 'footerCta') && s.footerCtaPosMode !== 'custom' && (s.footerCta || '').trim()) {
+      ctx.save();
+      ctx.font = `800 25px ${getUiBodyFontStack(s)}`;
+      const cta = s.footerCta.trim();
+      const cw = ctx.measureText(cta).width;
+      const cx = 56;
+      const cy = deckBottom - 62;
+      ctx.fillStyle = 'rgba(245,197,24,0.75)';
+      ctx.fillRect(cx - 6, cy - 4, cw + 12, 16);
+      ctx.fillStyle = isLightBg ? '#1C1712' : '#F5F4F0';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(cta, cx, cy - 8);
+      ctx.font = `600 20px ${getUiBodyFontStack(s)}`;
+      ctx.fillStyle = isLightBg ? 'rgba(28,23,18,0.66)' : 'rgba(245,244,240,0.75)';
+      ctx.fillText(s.domainText || 'elakalens.com', cx, cy + 30);
+      interactiveBoxes.footerCta = { x: cx, y: cy - 26, w: cw + 12, h: 40, label: 'বিস্তারিত কমেন্টে' };
+      ctx.restore();
+    }
+    return { handled: true, photoRect, seamY: null };
   }
 
   if (tpl === 'torn_paper_collage') {

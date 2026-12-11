@@ -87,6 +87,9 @@ export interface CatalogTemplatePreset {
   subheadAboveHeadline?: boolean;
   headlineSize?: number;
   badgeShape?: ShapeStyle;
+  /** Redo-batch design identity: when set, the renderer draws this preset's
+      own bespoke layout instead of the shared engine mould. */
+  designVariant?: string;
 }
 
 export interface SavedWorkItem {
@@ -173,7 +176,7 @@ export type QrFrame = 'scan_pill' | 'clean' | 'corners' | 'branded';
 export type QrColorMode = 'elakalens' | 'ink' | 'theme' | 'dark' | 'custom';
 export type CustomPhotoLayout = 'top' | 'bottom' | 'full_bg' | 'inset' | 'none';
 export type SponsorMode = 'fixed' | 'rotate' | 'category';
-export type SponsorPos = 'bottom' | 'top' | 'floating';
+export type SponsorPos = 'bottom' | 'top' | 'floating' | 'left' | 'right';
 export type SponsorCtaStyle = 'solid' | 'pill' | 'outline' | 'text_only';
 export type SponsorFormat = 'auto_strip' | 'ready_image';
 export type FontFilter = 'bn' | 'en' | 'custom' | 'all';
@@ -384,6 +387,9 @@ export interface StudioState {
   isExporting: boolean;
   activeCustomBoxId: string;
   activePresetId: string | null;
+  /** Bespoke redo-batch layout identity carried from the applied catalog
+      preset; null for the shared engine mould. */
+  designVariant: string | null;
   showFooterRule: boolean;
   headlineOffsetX: number;
   headlineOffsetY: number;
