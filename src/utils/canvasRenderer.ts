@@ -33,6 +33,7 @@ import {
   type RenderContext,
 } from './canvasDrawParts';
 import { renderNewsroomEngine } from './canvasNewsroomEngines';
+import { renderRedo4 } from './canvasRedo4';
 import { renderProTemplateA } from './canvasTemplatesProA';
 import { renderProTemplateB } from './canvasTemplatesProB';
 import type { InteractiveBox, StudioState } from '../types/studio';
@@ -153,7 +154,14 @@ export function renderPressCanvas(
     }
   };
 
-  if (tpl === 'custom_builder') {
+  // Redo batch 4 bespoke layouts (keyed on exact designVariant; dispatched
+  // ahead of the template chain because some seeds sit on classic renderers
+  // the chain special-cases, e.g. quote_column).
+  const redo4 = renderRedo4(ctx, rc);
+  if (redo4) {
+    photoRect = redo4.photoRect;
+    seamY = redo4.seamY;
+  } else if (tpl === 'custom_builder') {
     const padX = 52;
     const pLayout = state.customPhotoLayout || 'top';
     const pHeightPct = Math.max(25, Math.min(82, Number(state.customPhotoHeightPct) || 54)) / 100;

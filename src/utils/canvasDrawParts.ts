@@ -117,6 +117,7 @@ export type PlaceholderScene =
   | 'hills'
   | 'campus'
   | 'portrait'
+  | 'coast'
   | 'storm';
 
 /**
@@ -601,6 +602,77 @@ function drawPlaceholderScene(
     );
     ctx.fillStyle = 'rgba(16,30,46,0.9)';
     ctx.fillRect(x - pad, roofY + h * 0.06, w + pad * 2, h * 0.2);
+    return;
+  }
+
+  if (scene === 'coast') {
+    // Bay-of-Bengal coast at dusk: teal sky, low sun, sea bands, fishing boat.
+    skyGrad([[0, '#0E3A4A'], [0.42, '#2E7D8C'], [0.62, '#E8B87A'], [0.66, '#C97E4E'], [1, '#0A2E3A']]);
+    sun(x + w * 0.68, y + h * 0.56, Math.min(w, h) * 0.075, '#FFE3B3');
+    // Distant headland
+    ctx.fillStyle = 'rgba(8,42,52,0.85)';
+    ctx.beginPath();
+    ctx.moveTo(x - pad, y + h * 0.66);
+    ctx.quadraticCurveTo(x + w * 0.3, y + h * 0.52, x + w * 0.52, y + h * 0.66);
+    ctx.lineTo(x - pad, y + h * 0.66);
+    ctx.closePath();
+    ctx.fill();
+    // Sea
+    const sea = ctx.createLinearGradient(0, y + h * 0.66, 0, y + h + pad);
+    sea.addColorStop(0, '#14606E');
+    sea.addColorStop(1, '#06222E');
+    ctx.fillStyle = sea;
+    ctx.fillRect(x - pad, y + h * 0.66, w + pad * 2, h * 0.34 + pad);
+    // Sun glitter path + wave flecks (fixed pattern)
+    ctx.fillStyle = 'rgba(255,227,179,0.5)';
+    for (let i = 0; i < 26; i++) {
+      const fy = y + h * (0.68 + ((i * 37) % 28) / 100);
+      const spread = w * (0.03 + ((i * 37) % 28) / 100 * 0.35);
+      const fx = x + w * 0.68 + (((i * 53) % 100) / 100 - 0.5) * spread * 2;
+      ctx.fillRect(fx, fy, w * (0.02 + ((i * 17) % 3) * 0.014), Math.max(2, h * 0.004));
+    }
+    ctx.strokeStyle = 'rgba(190,235,240,0.35)';
+    ctx.lineWidth = Math.max(1.6, w * 0.0026);
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 22; i++) {
+      const wx = x + ((i * 149) % 96) / 100 * w;
+      const wy = y + h * (0.7 + ((i * 61) % 27) / 100);
+      ctx.beginPath();
+      ctx.moveTo(wx, wy);
+      ctx.quadraticCurveTo(wx + w * 0.03, wy - h * 0.008, wx + w * 0.06, wy);
+      ctx.stroke();
+    }
+    // Fishing boat silhouette with sail
+    const bx = x + w * 0.3;
+    const by = y + h * 0.8;
+    const bs = Math.min(w, h);
+    ctx.fillStyle = '#04161E';
+    ctx.beginPath();
+    ctx.moveTo(bx - bs * 0.16, by);
+    ctx.quadraticCurveTo(bx, by + bs * 0.07, bx + bs * 0.18, by - bs * 0.015);
+    ctx.lineTo(bx + bs * 0.13, by + bs * 0.045);
+    ctx.quadraticCurveTo(bx, by + bs * 0.1, bx - bs * 0.11, by + bs * 0.045);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillRect(bx - 2, by - bs * 0.24, 4.5, bs * 0.24);
+    ctx.beginPath();
+    ctx.moveTo(bx + 6, by - bs * 0.235);
+    ctx.quadraticCurveTo(bx + bs * 0.15, by - bs * 0.12, bx + 6, by - bs * 0.02);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(255,240,214,0.92)';
+    ctx.fill();
+    // Birds
+    ctx.strokeStyle = 'rgba(6,30,40,0.8)';
+    ctx.lineWidth = Math.max(2, w * 0.003);
+    [[0.22, 0.2], [0.34, 0.15], [0.82, 0.24]].forEach(([fx, fy]) => {
+      const cx = x + w * fx;
+      const cy = y + h * fy;
+      const r = Math.min(w, h) * 0.022;
+      ctx.beginPath();
+      ctx.arc(cx - r, cy, r, Math.PI * 1.15, Math.PI * 1.95);
+      ctx.arc(cx + r, cy, r, Math.PI * 1.05, Math.PI * 1.85);
+      ctx.stroke();
+    });
     return;
   }
 
