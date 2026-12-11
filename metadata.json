@@ -1,0 +1,6 @@
+{
+  "name": "ElakaLens Press Studio",
+  "description": "Editorial press photocard studio with live canvas rendering, 41 templates, 20 Bangla and English fonts, custom layout builder, dynamic sponsors, and social media previews.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

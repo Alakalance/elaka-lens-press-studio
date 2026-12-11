@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="bn" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ElakaLens Press Studio — এলাকালেন্স প্রেস স্টুডিও</title>
+    <meta name="description" content="Editorial press photocard studio with live canvas rendering, 144 templates, 20 Bangla and English fonts, custom layout builder, dynamic sponsors, and social media previews." />
+    <meta property="og:title" content="ElakaLens Press Studio — এলাকালেন্স প্রেস স্টুডিও" />
+    <meta property="og:description" content="Editorial press photocard studio with live canvas rendering, 144 templates, 20 Bangla and English fonts, custom layout builder, dynamic sponsors, and social media previews." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Alkatra:wght@600;700&family=Anek+Bangla:wght@500;600;700;800&family=Atma:wght@600;700&family=Baloo+Da+2:wght@600;700;800&family=Bebas+Neue&family=Bricolage+Grotesque:wght@600;700;800&family=DM+Serif+Display&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Galada&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Mina:wght@700&family=Montserrat:wght@600;700;800&family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Noto+Sans+Bengali:wght@500;600;700;800&family=Noto+Serif+Bengali:wght@600;700;800&family=Oswald:wght@600;700&family=Playfair+Display:wght@600;700;800&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&family=Tiro+Bangla&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        try {
+          var d = Object.getOwnPropertyDescriptor(window, 'fetch');
+          if (d) {
+            if (d.configurable && d.get && !d.set) {
+              Object.defineProperty(window, 'fetch', {
+                get: d.get,
+                set: function () {},
+                enumerable: d.enumerable,
+                configurable: true,
+              });
+            }
+            return;
+          }
+          var proto = Object.getPrototypeOf(window);
+          while (proto && proto !== Object.prototype) {
+            var pd = Object.getOwnPropertyDescriptor(proto, 'fetch');
+            if (pd) {
+              if (pd.get && !pd.set) {
+                Object.defineProperty(window, 'fetch', {
+                  get: function () { return pd.get.call(window); },
+                  set: function () {},
+                  enumerable: pd.enumerable,
+                  configurable: true,
+                });
+              }
+              break;
+            }
+            proto = Object.getPrototypeOf(proto);
+          }
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-desk text-inkLight antialiased selection:bg-[#00B8FF]/30 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --studio-desk: #F7F5F0;
+  --studio-panel: #FFFFFF;
+  --studio-elevated: #EFECE5;
+  --studio-hairline: #E2DDD5;
+  --studio-ink-light: #16181D;
+  --studio-ink-muted: #5A606B;
+  --studio-stage-bg: #EAE6DD;
+  --studio-dot: rgba(22, 24, 29, 0.085);
+  --studio-scroll-track: #EFECE5;
+  --studio-scroll-thumb: #CFC9BE;
+  --studio-scroll-thumb-hover: #AEA698;
+  --studio-accent-teal: #0D7A7E;
+  --studio-accent-crimson: #B8292F;
+}
+
+.dark {
+  --studio-desk: #111315;
+  --studio-panel: #181B1F;
+  --studio-elevated: #21252B;
+  --studio-hairline: #272B30;
+  --studio-ink-light: #F1EFEA;
+  --studio-ink-muted: #989FA8;
+  --studio-stage-bg: #0C0E10;
+  --studio-dot: rgba(255, 255, 255, 0.075);
+  --studio-scroll-track: #14171A;
+  --studio-scroll-thumb: #2D323B;
+  --studio-scroll-thumb-hover: #464E5C;
+  --studio-accent-teal: #14B8A6;
+  --studio-accent-crimson: #E0484F;
+}
+
+@theme inline {
+  --color-desk: var(--studio-desk);
+  --color-panel: var(--studio-panel);
+  --color-elevated: var(--studio-elevated);
+  --color-hairline: var(--studio-hairline);
+  --color-inkLight: var(--studio-ink-light);
+  --color-inkMuted: var(--studio-ink-muted);
+  --color-editorialTeal: var(--studio-accent-teal);
+  --color-editorialCrimson: var(--studio-accent-crimson);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--studio-desk);
+  color: var(--studio-ink-light);
+  font-family: 'Bricolage Grotesque', 'Hind Siliguri', sans-serif;
+  font-size: 15px;
+}
+
+.bn-text {
+  font-family: 'Hind Siliguri', 'Bricolage Grotesque', sans-serif;
+}
+
+.editorial-display {
+  font-family: 'Bricolage Grotesque', 'Noto Serif Bengali', 'Hind Siliguri', sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.dot-stage {
+  background-color: var(--studio-stage-bg);
+  background-image: radial-gradient(var(--studio-dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--studio-scroll-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--studio-scroll-thumb);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--studio-scroll-thumb-hover);
+}
+
+input[type="range"] {
+  accent-color: #0E8A8D;
+  height: 6px;
+}
+
+.dark input[type="range"] {
+  accent-color: #14B8A6;
+}
