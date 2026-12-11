@@ -179,6 +179,8 @@ export default function App() {
   const toastTimerRef = useRef<number | null>(null);
   const activeWorkIdRef = useRef<string | null>(null);
   activeWorkIdRef.current = activeWorkId;
+  const savedWorksRef = useRef<SavedWorkItem[]>([]);
+  savedWorksRef.current = savedWorks;
   const prevActiveViewRef = useRef<AppView>(activeView);
   const lastAutoSavedHashRef = useRef<string>('');
   const autoSaveTimerRef = useRef<number | null>(null);
@@ -409,48 +411,30 @@ export default function App() {
     showToast('নতুন স্যাম্পল স্টোরি লোড হয়েছে।', 'info');
   }, [showToast]);
 
+  const buildWorkConfig = useCallback(
+    (targetState: StudioState): Record<string, unknown> => ({
+      ...buildExportableConfig(targetState),
+      headline: targetState.headline,
+      subhead: targetState.subhead,
+      category: targetState.category,
+      creditText: targetState.creditText,
+      dateText: targetState.dateText,
+      qrUrl: targetState.qrUrl,
+      photoUrl: targetState.photoUrl,
+    }),
+    []
+  );
+
+  // Auto-save: workspace snapshot only (reload-restore). It must NEVER
+  // write to or overwrite "আমার কাজ" — saved copies change only via সেভ.
   const persistWorkspaceSnapshot = useCallback(
     (targetState: StudioState, silent = false) => {
       try {
-        const workConfig: Record<string, unknown> = {
-          ...buildExportableConfig(targetState),
-          headline: targetState.headline,
-          subhead: targetState.subhead,
-          category: targetState.category,
-          creditText: targetState.creditText,
-          dateText: targetState.dateText,
-          qrUrl: targetState.qrUrl,
-          photoUrl: targetState.photoUrl,
-        };
-        localStorage.setItem(STORAGE_KEY_WORKSPACE, JSON.stringify(workConfig));
+        localStorage.setItem(STORAGE_KEY_WORKSPACE, JSON.stringify(buildWorkConfig(targetState)));
         persistSponsors(targetState.sponsors);
-
-        const tplMeta = TEMPLATES.find((t) => t.id === targetState.template);
-        const thumb = generateCanvasThumbnail(canvasRef.current);
-        const nowIso = new Date().toISOString();
-        const targetId = activeWorkIdRef.current || `work_${Date.now()}`;
-
-        setSavedWorks((prev) => {
-          const existing = prev.find((w) => w.id === targetId);
-          const item: SavedWorkItem = {
-            id: targetId,
-            title: existing?.title || stripHeadlineMarkers(targetState.headline),
-            templateId: targetState.template,
-            templateNameBn: tplMeta?.nameBn || 'প্রিন্ট এডিটোরিয়াল',
-            aspectRatio: targetState.aspectRatio,
-            cardLang: targetState.cardLang,
-            thumbnailDataUrl: thumb || existing?.thumbnailDataUrl || '',
-            updatedAt: nowIso,
-            config: workConfig,
-          };
-          const nextList = [item, ...prev.filter((w) => w.id !== targetId)];
-          return persistSavedWorks(nextList);
-        });
-        activeWorkIdRef.current = targetId;
-        setActiveWorkId(targetId);
         setSaveStatus('saved');
         if (!silent) {
-          showToast('কার্ড ও ডিজাইন "আমার কাজ"-এ সেভ হয়েছে!');
+          showToast('ওয়ার্কস্পেস সেভ হয়েছে।');
         }
       } catch {
         setSaveStatus('idle');
@@ -459,14 +443,53 @@ export default function App() {
         }
       }
     },
-    [persistSponsors, showToast]
+    [buildWorkConfig, persistSponsors, showToast]
   );
 
+  // সেভ button: always store a NEW copy in "আমার কাজ" so earlier saves are
+  // never overwritten — unless the card is byte-identical to the active
+  // saved item, in which case there is nothing new to save.
   const saveCurrentWorkspace = useCallback(() => {
-    persistWorkspaceSnapshot(state, false);
-  }, [persistWorkspaceSnapshot, state]);
+    try {
+      const workConfig = buildWorkConfig(state);
+      localStorage.setItem(STORAGE_KEY_WORKSPACE, JSON.stringify(workConfig));
+      persistSponsors(state.sponsors);
 
-  // Debounced auto-save to workspace & "আমার কাজ" while editing
+      const activeItem = savedWorksRef.current.find((w) => w.id === activeWorkIdRef.current);
+      if (activeItem && JSON.stringify(activeItem.config) === JSON.stringify(workConfig)) {
+        setSaveStatus('saved');
+        showToast('এই কার্ডটা আগেই সেভ করা আছে।', 'info');
+        return;
+      }
+
+      const tplMeta = TEMPLATES.find((t) => t.id === state.template);
+      const newId = `work_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      const item: SavedWorkItem = {
+        id: newId,
+        title: stripHeadlineMarkers(state.headline),
+        templateId: state.template,
+        templateNameBn: tplMeta?.nameBn || 'প্রিন্ট এডিটোরিয়াল',
+        aspectRatio: state.aspectRatio,
+        cardLang: state.cardLang,
+        thumbnailDataUrl: generateCanvasThumbnail(canvasRef.current),
+        updatedAt: new Date().toISOString(),
+        config: workConfig,
+      };
+      const nextList = persistSavedWorks([item, ...savedWorksRef.current]);
+      savedWorksRef.current = nextList;
+      setSavedWorks(nextList);
+      activeWorkIdRef.current = newId;
+      setActiveWorkId(newId);
+      setSaveStatus('saved');
+      showToast("নতুন কপি হিসেবে 'আমার কাজ'-এ সেভ হয়েছে!");
+    } catch {
+      setSaveStatus('idle');
+      showToast('সেটিংস সেভ করতে সমস্যা হয়েছে।', 'error');
+    }
+  }, [buildWorkConfig, persistSponsors, showToast, state]);
+
+  // Debounced auto-save of the workspace snapshot while editing
+  // (reload-restore only; "আমার কাজ" is written solely by the সেভ button)
   useEffect(() => {
     const serialized = JSON.stringify({
       ...buildExportableConfig(state),
