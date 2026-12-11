@@ -41,6 +41,7 @@ import { renderRedo8 } from './canvasRedo8';
 import { renderRedo9 } from './canvasRedo9';
 import { renderRedo10 } from './canvasRedo10';
 import { renderRedo11 } from './canvasRedo11';
+import { renderRedo12 } from './canvasRedo12';
 import { renderProTemplateA } from './canvasTemplatesProA';
 import { renderProTemplateB } from './canvasTemplatesProB';
 import type { InteractiveBox, StudioState } from '../types/studio';
@@ -164,15 +165,19 @@ export function renderPressCanvas(
   // Redo batch 4 bespoke layouts (keyed on exact designVariant; dispatched
   // ahead of the template chain because some seeds sit on classic renderers
   // the chain special-cases, e.g. quote_column).
-  const redo11 = renderRedo11(ctx, rc);
-  const redo10 = redo11 ? null : renderRedo10(ctx, rc);
-  const redo9 = redo10 || redo11 ? null : renderRedo9(ctx, rc);
-  const redo8 = redo9 || redo10 ? null : renderRedo8(ctx, rc);
-  const redo7 = redo8 || redo9 || redo10 ? null : renderRedo7(ctx, rc);
-  const redo6 = redo7 || redo8 || redo9 || redo10 ? null : renderRedo6(ctx, rc);
-  const redo5 = redo6 || redo7 || redo8 || redo9 || redo10 ? null : renderRedo5(ctx, rc);
-  const redo4 = redo5 || redo6 || redo7 || redo8 || redo9 || redo10 ? null : renderRedo4(ctx, rc);
-  if (redo11) {
+  const redo12 = renderRedo12(ctx, rc);
+  const redo11 = redo12 ? null : renderRedo11(ctx, rc);
+  const redo10 = redo11 || redo12 ? null : renderRedo10(ctx, rc);
+  const redo9 = redo10 || redo11 || redo12 ? null : renderRedo9(ctx, rc);
+  const redo8 = redo9 || redo10 || redo12 ? null : renderRedo8(ctx, rc);
+  const redo7 = redo8 || redo9 || redo10 || redo12 ? null : renderRedo7(ctx, rc);
+  const redo6 = redo7 || redo8 || redo9 || redo10 || redo12 ? null : renderRedo6(ctx, rc);
+  const redo5 = redo6 || redo7 || redo8 || redo9 || redo10 || redo12 ? null : renderRedo5(ctx, rc);
+  const redo4 = redo5 || redo6 || redo7 || redo8 || redo9 || redo10 || redo12 ? null : renderRedo4(ctx, rc);
+  if (redo12) {
+    photoRect = redo12.photoRect;
+    seamY = redo12.seamY;
+  } else if (redo11) {
     photoRect = redo11.photoRect;
     seamY = redo11.seamY;
   } else if (redo10) {
