@@ -136,6 +136,14 @@ export const TemplateMiniPreview: React.FC<TemplateMiniPreviewProps> = ({
     redo4_brush: 'linear-gradient(180deg,#C9A877 0%,#E6CDA2 45%,#5E4630 46%,#2A1D12 100%)',
     redo4_thumb: 'linear-gradient(180deg,#05070D 0%,#1A1220 55%,#3A1420 78%,#070709 100%)',
     redo4_duotone: 'linear-gradient(160deg,#4F46A8 0%,#23205E 60%,#1E1B4B 100%)',
+    redo5_polaroid: 'linear-gradient(180deg,#7E93A6 0%,#D9BE96 55%,#4A4238 56%,#3B3630 100%)',
+    redo5_film: 'linear-gradient(180deg,#5E7E96 0%,#E8CFA3 55%,#33484A 100%)',
+    redo5_beforeafter: 'linear-gradient(135deg,#6B6257 0%,#6B6257 49%,#7E93A6 51%,#3B3630 100%)',
+    redo5_retro: 'linear-gradient(180deg,#8FA8B8 0%,#EFDCB8 42%,#55694F 62%,#22301F 100%)',
+    redo5_glass: 'linear-gradient(135deg,#312E81 0%,#0E7490 55%,#86198F 100%)',
+    redo5_scorecard: 'linear-gradient(180deg,#14532D 0%,#0B3D2E 100%)',
+    redo5_recipe: 'radial-gradient(circle at 50% 45%,#D97706 0%,#C2410C 45%,#FFFDF6 72%)',
+    redo5_admission: 'linear-gradient(180deg,#93AEC2 0%,#E9D9B4 55%,#5E7350 100%)',
   };
   const renderRedoBody = () => {
     const variant = preset.designVariant || '';
@@ -223,7 +231,7 @@ export const TemplateMiniPreview: React.FC<TemplateMiniPreviewProps> = ({
               <div className="mt-1 text-[7px] opacity-70 line-clamp-1 bn-text">{sampleSubhead}</div>
             </div>
             <div className="absolute bottom-0 right-0 w-[74%] rotate-1 bg-white p-1 pb-2.5 shadow-md">
-              <div className="h-12" style={{ background: scene }} />
+              <div className="h-9" style={{ background: scene }} />
             </div>
           </div>
         );
@@ -826,6 +834,176 @@ export const TemplateMiniPreview: React.FC<TemplateMiniPreviewProps> = ({
               {hl}
             </div>
             <div className="px-2.5 pt-1.5 text-[6.5px] font-semibold text-[#4A4234] line-clamp-2 bn-text">{sampleSubhead}</div>
+          </div>
+        );
+
+      case 'redo5_polaroid':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden flex flex-col bg-[#E7D9BE] px-2.5 pt-1.5 text-[#33241A]">
+            <div className="flex justify-between text-[6.5px] font-extrabold tracking-widest"><span>ELAKALENS</span><span className="bn-text">{cleanBadge}</span></div>
+            <div className="relative mx-auto mt-1.5 w-[72%] -rotate-2 bg-white p-1 pb-3 shadow-md">
+              <span className="absolute -top-1 left-1/2 h-2 w-8 -translate-x-1/2 -rotate-3 bg-[#EEC98C]/90" />
+              <div className="h-12" style={{ background: scene }} />
+              <div className="mt-1 text-center text-[6.5px] bn-text">{sampleSubhead}</div>
+            </div>
+            <div className="mt-1 text-center [&>div]:line-clamp-1">{hl}</div>
+          </div>
+        );
+      case 'redo5_film':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden flex -mx-3 -mt-3 bg-[#101014] text-white">
+            <div className="relative w-[38%] shrink-0 bg-black px-2.5 py-1.5">
+              <div className="absolute inset-y-1 left-0.5 w-1" style={{ backgroundImage: 'repeating-linear-gradient(180deg,#E8E4DA 0 4px,transparent 4px 9px)' }} />
+              <div className="absolute inset-y-1 right-0.5 w-1" style={{ backgroundImage: 'repeating-linear-gradient(180deg,#E8E4DA 0 4px,transparent 4px 9px)' }} />
+              {[0,1,2].map((i) => (<div key={i} className="mb-1.5 h-9" style={{ background: scene }} />))}
+            </div>
+            <div className="min-w-0 flex-1 px-2 pt-2">
+              <span className="inline-block bg-[#D92638] px-1.5 py-0.5 text-[6.5px] font-black bn-text">{cleanBadge}</span>
+              <div className="mt-1.5">{hl}</div>
+              <div className="mt-1 text-[7px] opacity-75 line-clamp-2 bn-text">{sampleSubhead}</div>
+              <div className="mt-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#D92638] text-[7px]">▶</div>
+            </div>
+          </div>
+        );
+      case 'redo5_bignum':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden flex flex-col bg-[#F4F1EA] px-2.5 pt-1.5 text-[#123332]">
+            <div className="flex justify-between text-[6.5px] font-extrabold tracking-widest"><span>ELAKALENS</span><span className="text-[#0F766E] bn-text">বাজেট বিশ্লেষণ</span></div>
+            <div className="relative mt-0.5 text-[34px] font-black leading-none bn-text">{cleanBadge}<span className="absolute right-1 top-0 h-12 w-12 rounded-full border-[7px] border-[#0F766E]/25 border-t-[#0F766E]" /></div>
+            <div className="mt-1">{hl}</div>
+            <div className="mt-auto space-y-0.5 pb-1">
+              {rows.map((r, i) => (
+                <div key={i} className="flex justify-between gap-1 border-t border-[#123332]/15 pt-0.5 text-[6.5px] font-bold">
+                  <span className="truncate bn-text">● {r.label}</span><span className="truncate text-right bn-text">{r.value}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      case 'redo5_timeline':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden flex flex-col bg-[#F7F3EA] px-2.5 pt-1.5 text-[#2A1D12]">
+            <div className="flex justify-between text-[6.5px] font-extrabold tracking-widest"><span>ELAKALENS</span><span className="bn-text">{cleanBadge}</span></div>
+            <div className="mt-1">{hl}</div>
+            <div className="relative ml-9 mt-2 flex-1 border-l-2 border-[#B44120]/50 pl-3">
+              {rows.concat(rows.slice(0,1)).map((r, i) => (
+                <div key={i} className="relative mb-2">
+                  <span className="absolute -left-[17px] top-0.5 h-2 w-2 rounded-full border-2 border-[#B44120] bg-[#F7F3EA]" />
+                  <span className="absolute -left-12 top-0 w-7 text-right text-[7px] font-black text-[#B44120] bn-text">{r.label}</span>
+                  <div className="text-[7px] font-bold leading-tight line-clamp-1 bn-text">{r.value}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      case 'redo5_beforeafter':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 text-white" style={{ background: scene }}>
+            <span className="absolute left-2 top-2 bg-[#4B4238] px-1.5 py-0.5 text-[7px] font-black bn-text">আগে</span>
+            <span className="absolute bottom-2 right-2 bg-[#15803D] px-1.5 py-0.5 text-[7px] font-black bn-text">পরে</span>
+            <span className="absolute left-2 top-7 text-[6.5px] font-extrabold tracking-widest">ELAKALENS</span>
+            <div className="absolute inset-x-0 top-[38%] border-y-2 border-[#F5C518] bg-[#12261C]/95 px-2.5 py-1.5">
+              <span className="mb-0.5 inline-block bg-[#F5C518] px-1 text-[6px] font-black text-black bn-text">{cleanBadge}</span>
+              {hl}
+            </div>
+          </div>
+        );
+      case 'redo5_mappin':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden flex flex-col bg-[#EDE6D2] px-2.5 pt-1.5 text-[#33241A]">
+            <div className="absolute -right-4 top-8 h-16 w-24 rotate-12 rounded-full bg-[#9CC5C9]/70" />
+            <div className="absolute left-0 top-[46%] h-2.5 w-full bg-white/90" />
+            <div className="absolute left-[30%] top-0 h-full w-2.5 bg-white/80" />
+            <div className="relative flex justify-between text-[6.5px] font-extrabold tracking-widest"><span>ELAKALENS</span><span className="bn-text">আমার এলাকা</span></div>
+            <div className="relative mt-1 w-[78%]">{hl}</div>
+            <div className="absolute right-5 top-9 flex h-10 w-10 items-center justify-center rounded-full rounded-bl-none rotate-45 bg-[#C2410C] shadow-md"><span className="h-3.5 w-3.5 rounded-full bg-[#FFF7E6]" /></div>
+            <div className="relative mt-auto pb-1">
+              <div className="text-[17px] font-black leading-none bn-text">{cleanBadge}</div>
+              <div className="mt-1 flex gap-1">{rows.map((r, i) => (<span key={i} className="truncate rounded-full bg-white/90 px-1.5 py-0.5 text-[6px] font-bold bn-text">{r.label}: {r.value}</span>))}</div>
+            </div>
+          </div>
+        );
+      case 'redo5_column':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden flex flex-col bg-[#FBF7EE] px-2.5 pt-1.5 text-[#2A1D12]">
+            <div className="flex justify-between text-[6.5px] font-extrabold tracking-widest"><span>ELAKALENS</span><span className="bn-text">{cleanBadge}</span></div>
+            <div className="mt-0.5 border-y-2 border-[#2A1D12] py-1 text-center">{hl}</div>
+            <div className="mt-1.5 grid flex-1 grid-cols-2 gap-2">
+              <p className="text-[6.5px] leading-relaxed bn-text"><span className="float-left mr-0.5 text-[17px] font-black leading-none text-[#7C2D12]">{(rows[0]?.value || 'স').charAt(0)}</span>{(rows[0]?.value || '').slice(1, 90)}</p>
+              <div>
+                <div className="h-9" style={{ background: 'linear-gradient(180deg,#93AEC2,#E9D9B4 60%,#5E7350)' }} />
+                <p className="mt-1 text-[6.5px] leading-relaxed bn-text">{(rows[2]?.value || '').slice(0, 80)}</p>
+              </div>
+            </div>
+          </div>
+        );
+      case 'redo5_retro':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden flex flex-col border-2 border-[#9A3412] bg-[#F3E5C8] px-2.5 pt-1.5 text-center text-[#7C2D12]">
+            <div className="flex items-start justify-between text-[6.5px] font-extrabold tracking-widest"><span>ELAKALENS</span><span className="flex h-9 w-9 rotate-6 items-center justify-center rounded-full border-2 border-dashed border-[#9A3412] text-[5.5px] bn-text">তারিখ</span></div>
+            <span className="mx-auto mt-0.5 rounded-full bg-[#0F766E] px-2 py-0.5 text-[6.5px] font-black text-[#F3E5C8] bn-text">একুশে বইমেলা</span>
+            <div className="mt-1 [&>div]:line-clamp-1">{hl}</div>
+            <div className="mx-auto mt-1 h-6 w-[72%] border-4 border-white shadow" style={{ background: scene }} />
+            <div className="mt-1 text-[6.5px] font-bold bn-text">{sampleSubhead}</div>
+          </div>
+        );
+      case 'redo5_glass':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 px-2.5 pt-2 text-white" style={{ background: scene }}>
+            <div className="flex justify-between text-[6.5px] font-extrabold tracking-widest"><span>ELAKALENS</span><span className="bn-text">{cleanBadge}</span></div>
+            <div className="absolute right-3 top-7 h-11 w-11 rounded-full border-2 border-white/80 bg-[#0E7490]" />
+            <div className="mt-8 rounded-xl border border-white/50 bg-white/20 px-2 py-2 backdrop-blur-sm">
+              {hl}
+              <div className="mt-1 text-[7px] opacity-90 line-clamp-1 bn-text">{sampleSubhead}</div>
+              <div className="mt-1.5 flex gap-1">{rows.map((r, i) => (<span key={i} className="truncate rounded-full bg-white/25 px-1.5 py-0.5 text-[6px] font-bold bn-text">{r.value}</span>))}</div>
+            </div>
+          </div>
+        );
+      case 'redo5_scorecard':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden flex flex-col -mx-3 -mt-3 bg-[#0B3D2E] px-2.5 pt-2 text-white">
+            <div className="flex justify-between text-[6.5px] font-extrabold tracking-widest"><span>ELAKALENS</span><span className="bg-[#F5C518] px-1.5 py-0.5 font-black text-black bn-text">ক্রিকেট</span></div>
+            <div className="mt-1 [&>div]:line-clamp-1">{hl}</div>
+            <div className="mt-1.5 overflow-hidden rounded-lg bg-[#FFFDF6] text-[#1E2A22]">
+              <div className="flex justify-between bg-[#14532D] px-2 py-1 text-[6.5px] font-black text-white"><span className="bn-text">ব্যাটার</span><span className="text-[#F5C518] bn-text">রান (বল)</span></div>
+              {rows.map((r, i) => (
+                <div key={i} className={`flex justify-between px-2 py-px text-[6.5px] font-bold ${i % 2 ? '' : 'bg-[#F0EAD8]'}`}><span className="truncate bn-text">{r.label}</span><span className="bn-text">{r.value}</span></div>
+              ))}
+            </div>
+            <span className="mx-auto mt-1.5 rounded-full bg-[#F5C518] px-2 py-0.5 text-[6.5px] font-black text-black bn-text">{sampleSubhead}</span>
+          </div>
+        );
+      case 'redo5_recipe':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden flex flex-col bg-[#FFF6E8] px-2.5 pt-1.5 text-[#3A2410]">
+            <div className="flex justify-between text-[6.5px] font-extrabold tracking-widest"><span>ELAKALENS</span><span className="bn-text">{cleanBadge}</span></div>
+            <div className="mt-1">{hl}</div>
+            <div className="mt-1.5 flex items-center gap-2">
+              <div className="h-16 w-16 shrink-0 rounded-full border-4 border-white shadow" style={{ background: scene }} />
+              <ul className="min-w-0 space-y-1">
+                {rows.map((r, i) => (<li key={i} className="truncate text-[7px] font-bold bn-text">☑ {r.label} · {r.value}</li>))}
+              </ul>
+            </div>
+            <div className="mt-auto flex gap-1 pb-1"><span className="rounded-full bg-[#C2410C] px-2 py-0.5 text-[6.5px] font-black text-white bn-text">সময় ১৫ মিনিট</span><span className="rounded-full bg-[#3F6212] px-2 py-0.5 text-[6.5px] font-black text-white bn-text">পরিবেশন ৪ জন</span></div>
+          </div>
+        );
+      case 'redo5_admission':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden flex flex-col -mx-3 -mt-3 bg-[#EEF3F0] text-[#14202A]">
+            <div className="relative h-[28%] shrink-0 px-2.5 pt-2" style={{ background: scene }}>
+              <span className="text-[6.5px] font-extrabold tracking-widest text-white">ELAKALENS</span>
+              <span className="absolute bottom-1.5 left-2.5 bg-[#155E75] px-1.5 py-0.5 text-[6.5px] font-black text-white bn-text">ভর্তি বিজ্ঞপ্তি</span>
+            </div>
+            <div className="relative px-2.5 pt-1.5">
+              <span className="absolute -top-5 right-2.5 flex h-11 w-11 rotate-6 flex-col items-center justify-center rounded-full bg-[#F59E0B] text-center text-[5.5px] font-black leading-tight text-[#451A03] bn-text">শেষ তারিখ<span className="text-[7px]">১৮ জুন</span></span>
+              <div className="w-[76%]">{hl}</div>
+              <div className="mt-1 space-y-0.5">
+                {rows.map((r, i) => (
+                  <div key={i} className="flex justify-between gap-1 rounded bg-white px-1.5 py-0.5 text-[6.5px] font-bold shadow-sm"><span className="truncate bn-text">{r.label}</span><span className="truncate text-right bn-text">{r.value}</span></div>
+                ))}
+              </div>
+              <span className="mx-auto mt-1.5 block w-fit rounded-full bg-[#155E75] px-2.5 py-0.5 text-[6.5px] font-black text-white bn-text">{preset.footerCta}</span>
+            </div>
           </div>
         );
       default:

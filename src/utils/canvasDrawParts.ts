@@ -118,7 +118,8 @@ export type PlaceholderScene =
   | 'campus'
   | 'portrait'
   | 'coast'
-  | 'storm';
+  | 'storm'
+  | 'food';
 
 /**
  * Deterministic placeholder scenes. Every card used to show the same fake
@@ -726,6 +727,66 @@ function drawPlaceholderScene(
     ctx.lineTo(cx, shoulderY - h * 0.1);
     ctx.closePath();
     ctx.fill();
+    return;
+  }
+  if (scene === 'food') {
+    // Top-down dish: warm table, plate, curry/fruit mounds, herb flecks.
+    skyGrad([[0, '#8A5A34'], [0.55, '#A06A3C'], [1, '#6E4525']]);
+    const cx = x + w * 0.5;
+    const cy = y + h * 0.52;
+    const R = Math.min(w, h) * 0.46;
+    ctx.fillStyle = 'rgba(60,34,14,0.35)';
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + R * 0.1, R * 1.04, R * 0.98, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#FFFDF6';
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(194,65,12,0.4)';
+    ctx.lineWidth = Math.max(2, R * 0.02);
+    ctx.beginPath();
+    ctx.arc(cx, cy, R * 0.86, 0, Math.PI * 2);
+    ctx.stroke();
+    // Rice base
+    ctx.fillStyle = '#F7ECD2';
+    ctx.beginPath();
+    ctx.arc(cx, cy, R * 0.8, 0, Math.PI * 2);
+    ctx.fill();
+    // Curry / fruit mounds (fixed arrangement)
+    const mounds: [number, number, number, string][] = [
+      [-0.34, -0.22, 0.34, '#C2410C'], [0.3, -0.3, 0.3, '#B91C1C'], [0.02, 0.08, 0.38, '#D97706'],
+      [-0.4, 0.3, 0.28, '#9A3412'], [0.42, 0.32, 0.3, '#C2592B'], [-0.05, -0.48, 0.24, '#E8B84B'],
+    ];
+    mounds.forEach(([ox, oy, orr, col]) => {
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.arc(cx + R * ox, cy + R * oy, R * orr, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255,220,170,0.5)';
+      ctx.beginPath();
+      ctx.arc(cx + R * (ox - orr * 0.3), cy + R * (oy - orr * 0.35), R * orr * 0.36, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    // Herb flecks + chilli
+    ctx.fillStyle = '#3F6212';
+    for (let i = 0; i < 26; i++) {
+      const a = i * 2.39996;
+      const rr = R * (0.18 + ((i * 37) % 55) / 100);
+      ctx.save();
+      ctx.translate(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr);
+      ctx.rotate(a);
+      ctx.fillRect(-R * 0.035, -R * 0.012, R * 0.07, R * 0.024);
+      ctx.restore();
+    }
+    ctx.strokeStyle = '#B91C1C';
+    ctx.lineWidth = Math.max(3, R * 0.035);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx - R * 0.16, cy - R * 0.05);
+    ctx.quadraticCurveTo(cx + R * 0.05, cy - R * 0.2, cx + R * 0.24, cy - R * 0.02);
+    ctx.stroke();
+    ctx.lineCap = 'butt';
     return;
   }
 }
