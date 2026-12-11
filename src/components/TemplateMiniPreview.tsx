@@ -1442,6 +1442,205 @@ export const TemplateMiniPreview: React.FC<TemplateMiniPreviewProps> = ({
             </svg>
           </div>
         );
+      case 'redo8_mosaic':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 bg-[#EFE6D2] p-1.5" style={{ backgroundImage: 'repeating-conic-gradient(#0E7490 0% 25%, #B45309 0% 50%, #3F6212 0% 75%, #9F2225 0% 100%)', backgroundSize: '18px 18px' }}>
+            <div className="flex h-full flex-col bg-[#FFFDF6] px-2 py-1.5">
+              <div className="flex justify-between text-[6.5px] font-extrabold tracking-widest text-[#5B4A2F]"><span>ELAKALENS</span><span className="bn-text">{cleanBadge}</span></div>
+              <div className="mt-1 h-10 shrink-0 border-2 border-white shadow" style={{ background: 'linear-gradient(180deg,#8FA8B8,#EFDCB8 55%,#55694F)' }} />
+              <div className="mt-1 text-center text-[#263238] [&>div]:line-clamp-2 [&>div]:text-[10px]">{hl}</div>
+            </div>
+          </div>
+        );
+      case 'redo8_woodcut':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 bg-[#EFE3C8] px-2.5 pt-2 text-center text-[#21312A]">
+            <div className="pointer-events-none absolute inset-1.5 border-2 border-[#21312A]" />
+            <div className="relative flex justify-between text-[6.5px] font-extrabold tracking-widest"><span>ELAKALENS</span><span className="bn-text">{cleanBadge}</span></div>
+            <svg viewBox="0 0 200 62" className="relative mx-auto mt-1 w-[72%]">
+              <circle cx="100" cy="26" r="17" fill="#B44120" /><circle cx="100" cy="26" r="11" fill="#EFE3C8" /><circle cx="100" cy="26" r="6" fill="#B44120" />
+              {[-52,-34,-16,0,16,34,52].map((dx, i) => (<line key={i} x1={100+dx*0.55} y1={26-Math.abs(dx)*0.28} x2={100+dx} y2={8+Math.abs(dx)*0.22} stroke="#21312A" strokeWidth="3" />))}
+              <path d="M78 52 L122 52 L112 60 L88 60 Z" fill="#21312A" /><path d="M102 50 L102 34 L116 50 Z" fill="#B44120" />
+              <path d="M14 58 q12-7 24 0 q12 7 24 0 M138 58 q12-7 24 0 q12 7 24 0" stroke="#21312A" strokeWidth="3" fill="none" />
+            </svg>
+            <div className="relative mx-1 border-t-2 border-[#21312A] pt-1 [&>div]:line-clamp-2 [&>div]:text-[10px]">{hl}</div>
+          </div>
+        );
+      case 'redo8_radar':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 bg-[#04140C] px-2.5 pt-2 text-[#ECFDF5]">
+            <div className="flex justify-between text-[6.5px] font-extrabold tracking-widest text-green-300"><span>ELAKALENS</span><span className="bn-text">{cleanBadge}</span></div>
+            <div className="mt-1 flex items-center gap-2">
+              <svg viewBox="0 0 100 100" className="h-[62px] w-[62px] shrink-0">
+                <circle cx="50" cy="50" r="46" fill="none" stroke="#4ADE80" strokeWidth="2" />
+                <circle cx="50" cy="50" r="34" fill="none" stroke="rgba(74,222,128,0.55)" />
+                <circle cx="50" cy="50" r="22" fill="none" stroke="rgba(74,222,128,0.55)" />
+                <circle cx="50" cy="50" r="10" fill="none" stroke="rgba(74,222,128,0.55)" />
+                <path d="M50 50 L50 4 A46 46 0 0 1 86 24 Z" fill="rgba(74,222,128,0.35)" />
+                <line x1="4" y1="50" x2="96" y2="50" stroke="rgba(74,222,128,0.4)" /><line x1="50" y1="4" x2="50" y2="96" stroke="rgba(74,222,128,0.4)" />
+                <circle cx="70" cy="34" r="4" fill="#FACC15" /><circle cx="32" cy="66" r="4" fill="#F87171" /><circle cx="62" cy="74" r="3.5" fill="#4ADE80" />
+              </svg>
+              <div className="min-w-0 flex-1 space-y-1">
+                {rows.slice(0, 2).map((r, i) => (
+                  <div key={i} className="rounded border border-green-400/40 bg-green-400/10 px-1.5 py-0.5">
+                    <div className="truncate text-[6px] font-bold text-green-300/80 bn-text">{r.label}</div>
+                    <div className="truncate text-[8px] font-extrabold bn-text">{r.value}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="mt-0.5 [&>div]:line-clamp-1 [&>div]:text-[9px]">{hl}</div>
+          </div>
+        );
+      case 'redo8_metro':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 bg-[#F7F5EF] px-2.5 pt-2 text-[#111827]">
+            <div className="flex justify-between text-[6.5px] font-extrabold tracking-widest"><span>ELAKALENS</span><span className="text-[#B91C1C]">ELAKA METRO</span></div>
+            <svg viewBox="0 0 200 74" className="mt-1 w-full rounded bg-white ring-1 ring-[#D8D2C4]">
+              <path d="M12 58 H62 L96 38 H138 L172 18 H192" stroke="#C81E1E" strokeWidth="5" fill="none" strokeLinejoin="round" />
+              <path d="M24 12 V40 H76 L112 58 H168" stroke="#15803D" strokeWidth="5" fill="none" strokeLinejoin="round" />
+              <path d="M64 8 L104 26 L138 38 L164 50 H192" stroke="#1D4ED8" strokeWidth="5" fill="none" strokeLinejoin="round" />
+              {[[12,58],[62,58],[96,38],[138,38],[192,18],[24,12],[76,40],[168,58],[64,8],[192,50]].map(([x,y], i) => (<circle key={i} cx={x} cy={y} r="4" fill="#fff" stroke="#374151" strokeWidth="2" />))}
+              <circle cx="96" cy="38" r="7" fill="#fff" stroke="#111827" strokeWidth="2.5" /><circle cx="138" cy="38" r="7" fill="#fff" stroke="#111827" strokeWidth="2.5" />
+            </svg>
+            <div className="mt-1.5 border-t-[3px] border-[#111827] pt-1 [&>div]:line-clamp-2 [&>div]:text-[10px]">{hl}</div>
+          </div>
+        );
+      case 'redo8_periodic':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 bg-[#101E2C] px-2.5 pt-2 text-[#EFF6FF]" style={{ backgroundImage: 'linear-gradient(rgba(148,197,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(148,197,255,0.1) 1px, transparent 1px)', backgroundSize: '16px 16px' }}>
+            <div className="flex justify-between text-[6.5px] font-extrabold tracking-widest text-sky-200"><span>ELAKALENS</span><span className="bn-text">{cleanBadge}</span></div>
+            <div className="mt-1.5 flex gap-2">
+              <div className="relative flex h-[92px] w-[92px] shrink-0 flex-col items-center justify-center rounded-md bg-[#F59E0B] text-[#2A1503] shadow-[0_0_18px_rgba(245,158,11,0.5)]">
+                <span className="absolute left-1.5 top-1 text-[10px] font-black bn-text">২৬</span>
+                <span className="text-[34px] font-black leading-none">Fe</span>
+                <span className="mt-1 text-[7px] font-extrabold bn-text">বিজ্ঞান ও শিক্ষা</span>
+              </div>
+              <div className="min-w-0 flex-1 space-y-1">
+                {rows.map((r, i) => (
+                  <div key={i} className="border-l-4 bg-sky-200/10 px-1.5 py-0.5" style={{ borderColor: ['#38BDF8', '#4ADE80', '#F472B6'][i] }}>
+                    <div className="truncate text-[6px] font-bold text-sky-200/80 bn-text">{r.label}</div>
+                    <div className="truncate text-[8.5px] font-extrabold bn-text">{r.value}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="mt-1.5 [&>div]:line-clamp-1 [&>div]:text-[10px]">{hl}</div>
+          </div>
+        );
+      case 'redo8_notebook':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 bg-[#D9E2EC] px-3 pt-2">
+            <div className="relative h-full rounded-sm bg-[#FFFDF4] py-1.5 pl-9 pr-2 shadow" style={{ backgroundImage: 'repeating-linear-gradient(180deg, transparent 0 13px, rgba(96,140,190,0.4) 13px 14px)' }}>
+              <span className="absolute inset-y-0 left-7 w-[2px] bg-red-400/70" />
+              {[14, 44, 74, 104].map((y, i) => (<span key={i} className="absolute left-1.5 h-3 w-3 rounded-full bg-[#D9E2EC] ring-1 ring-slate-400/60" style={{ top: y }} />))}
+              <div className="flex justify-between text-[6.5px] font-extrabold tracking-widest text-[#7C6A4F]"><span>ELAKALENS</span><span className="rounded-full bg-[#DC2626] px-1.5 text-white bn-text">{cleanBadge}</span></div>
+              <div className="mt-1 text-[#27324A] [&>div]:line-clamp-2 [&>div]:text-[10px]">{hl}</div>
+              <div className="mt-1.5 space-y-1">
+                {rows.map((r, i) => (
+                  <div key={i} className="flex items-center gap-1.5 text-[7px] font-bold text-[#27324A]">
+                    <span className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[3px] border-2 border-[#27324A] text-[9px] font-black text-green-700">{i < 2 ? '✓' : ''}</span>
+                    <span className="truncate bn-text">{r.value}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        );
+      case 'redo8_podium':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 bg-gradient-to-b from-[#0B1E3A] to-[#12315E] px-2.5 pt-2 text-center text-white">
+            <div className="flex justify-between text-[6.5px] font-extrabold tracking-widest text-sky-200"><span>ELAKALENS</span><span className="rounded-full bg-[#B91C1C] px-1.5 text-white bn-text">{cleanBadge}</span></div>
+            <div className="mx-2 mt-1 [&>div]:line-clamp-2 [&>div]:text-[10px]">{hl}</div>
+            <div className="mt-1 text-[20px] leading-none text-yellow-300">♛</div>
+            <div className="mx-4 mt-0.5 flex items-end justify-center gap-1">
+              <div className="flex h-9 flex-1 items-center justify-center rounded-t bg-[#94A3B8] text-[13px] font-black text-slate-800 bn-text">২</div>
+              <div className="flex h-14 flex-1 items-center justify-center rounded-t bg-[#EAB308] text-[16px] font-black text-slate-800 bn-text">১</div>
+              <div className="flex h-7 flex-1 items-center justify-center rounded-t bg-[#C2703D] text-[12px] font-black text-slate-800 bn-text">৩</div>
+            </div>
+          </div>
+        );
+      case 'redo8_lab':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 bg-[#EAF4EF] px-2.5 pt-2 text-[#123B36]">
+            <div className="flex justify-between text-[6.5px] font-extrabold tracking-widest text-[#52796F]"><span>ELAKALENS</span><span className="rounded-full bg-[#0F766E] px-1.5 text-white bn-text">{cleanBadge}</span></div>
+            <div className="mt-1 flex items-start gap-2">
+              <svg viewBox="0 0 90 110" className="h-[96px] w-[78px] shrink-0">
+                <path d="M36 6 H54 V34 L78 96 Q80 104 70 104 H20 Q10 104 12 96 L36 34 Z" fill="rgba(255,255,255,0.6)" stroke="#134E4A" strokeWidth="3.5" strokeLinejoin="round" />
+                <path d="M24 62 Q45 54 66 62 L78 96 Q80 104 70 104 H20 Q10 104 12 96 Z" fill="#14B8A6" />
+                {[[34,78,4],[48,88,5],[58,74,3.5],[42,68,3],[54,96,4]].map(([x,y,r], i) => (<circle key={i} cx={x} cy={y} r={r} fill="rgba(255,255,255,0.65)" />))}
+                <circle cx="40" cy="-2" r="4" fill="rgba(45,212,191,0.5)" />
+              </svg>
+              <div className="min-w-0 flex-1">
+                <div className="[&>div]:line-clamp-3 [&>div]:text-[10px]">{hl}</div>
+                <div className="mt-1.5 space-y-0.5">
+                  {rows.map((r, i) => (
+                    <div key={i} className="flex items-center gap-1 text-[6.5px] font-bold"><span className="flex h-3 w-3 shrink-0 items-center justify-center rounded-full text-[6px] font-black text-white bn-text" style={{ backgroundColor: ['#0F766E', '#B45309', '#BE123C'][i] }}>{['১', '২', '৩'][i]}</span><span className="truncate bn-text">{r.value}</span></div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      case 'redo8_rickshaw':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 bg-gradient-to-b from-[#C2185B] to-[#8E0E42] px-2.5 pt-2 text-center">
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-2.5" style={{ background: 'radial-gradient(circle at 9px -4px, #FFD54F 8px, transparent 9px)', backgroundSize: '18px 10px' }} />
+            <div className="relative flex justify-between text-[6.5px] font-extrabold tracking-widest text-yellow-200"><span>ELAKALENS</span><span className="bn-text">{cleanBadge}</span></div>
+            <div className="relative mt-0.5 text-[17px] leading-none"><span className="text-sky-300">✿</span> <span className="text-yellow-300">🦚</span> <span className="text-orange-300">✿</span></div>
+            <div className="relative mx-1 mt-1 rounded-t-[26px] bg-[#FFF8E1] px-2 pb-1.5 pt-2 ring-2 ring-[#FFD54F]">
+              <div className="text-[#6A1039] [&>div]:line-clamp-2 [&>div]:text-[10px]">{hl}</div>
+            </div>
+            <div className="relative mx-1 mt-1.5 h-8 rounded border-[3px] border-[#FFD54F]" style={{ background: 'linear-gradient(180deg,#7E93A6,#D9BE96 55%,#4A4238)' }} />
+          </div>
+        );
+      case 'redo8_kantha':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 bg-[#F6EEDD] px-2.5 pt-2 text-center text-[#3E2A1E]">
+            <div className="pointer-events-none absolute inset-1.5 border-2 border-dashed border-[#A63D2F]" />
+            <div className="pointer-events-none absolute inset-3 border border-dashed border-[#2F5D50]" />
+            <div className="relative flex justify-between px-1 text-[6.5px] font-extrabold tracking-widest text-[#7A5C3E]"><span>ELAKALENS</span><span className="bn-text">{cleanBadge}</span></div>
+            <svg viewBox="0 0 100 64" className="relative mx-auto mt-0.5 w-[58%]">
+              <circle cx="50" cy="32" r="29" fill="none" stroke="#A63D2F" strokeWidth="2.5" strokeDasharray="6 4" />
+              <circle cx="50" cy="32" r="21" fill="none" stroke="#C08A2D" strokeWidth="2.5" strokeDasharray="6 4" />
+              {[0,45,90,135,180,225,270,315].map((deg, i) => (<ellipse key={i} cx={50+Math.cos(deg*Math.PI/180)*12} cy={32+Math.sin(deg*Math.PI/180)*12} rx="4.5" ry="8" fill={i % 2 ? '#D98E73' : '#B5533C'} transform={`rotate(${deg+90} ${50+Math.cos(deg*Math.PI/180)*12} ${32+Math.sin(deg*Math.PI/180)*12})`} />))}
+              <circle cx="50" cy="32" r="5.5" fill="#C08A2D" />
+            </svg>
+            <div className="relative mx-2 [&>div]:line-clamp-2 [&>div]:text-[10px]">{hl}</div>
+            <div className="relative mx-3 mt-1 flex gap-1">
+              {rows.map((r, i) => (<span key={i} className="flex-1 truncate border border-dashed px-1 py-0.5 text-[6px] font-extrabold bn-text" style={{ borderColor: ['#A63D2F', '#2F5D50', '#C08A2D'][i] }}>{r.value}</span>))}
+            </div>
+          </div>
+        );
+      case 'redo8_jamdani':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 bg-[#FBF7EE] text-center text-[#2B1A12]">
+            <div className="flex h-4 items-center justify-center gap-2 bg-[#6E1423]">{[0,1,2,3,4,5,6,7].map((i) => (<span key={i} className="h-2 w-2 rotate-45 bg-[#B8860B]" />))}</div>
+            <div className="flex justify-between px-2.5 pt-1.5 text-[6.5px] font-extrabold tracking-widest text-[#8A6D4A]"><span>ELAKALENS</span><span className="rounded-full bg-[#6E1423] px-1.5 text-[#F5E6C8] bn-text">{cleanBadge}</span></div>
+            <div className="mx-3 mt-1 [&>div]:line-clamp-2 [&>div]:text-[10px]">{hl}</div>
+            <div className="mx-6 mt-1.5 h-10 border border-[#B8860B] bg-white p-0.5"><div className="h-full w-full" style={{ background: 'linear-gradient(180deg,#8FA8B8,#EFDCB8 55%,#55694F)' }} /></div>
+            <div className="mx-4 mt-1.5 flex items-center gap-1.5"><span className="h-px flex-1 bg-[#B8860B]" /><span className="h-1.5 w-1.5 rotate-45 bg-[#14532D]" /><span className="h-px flex-1 bg-[#B8860B]" /></div>
+          </div>
+        );
+      case 'redo8_adda':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 bg-gradient-to-b from-[#2B1608] via-[#4A2410] to-[#1D0E05] px-2.5 pt-2 text-[#FFF7ED]">
+            <div className="flex justify-between text-[9px] leading-none"><span className="text-yellow-300">●</span><span className="text-red-300">●</span><span className="text-emerald-300">●</span><span className="text-sky-300">●</span><span className="text-yellow-300">●</span><span className="text-red-300">●</span><span className="text-emerald-300">●</span></div>
+            <div className="mt-1 flex justify-between text-[6.5px] font-extrabold tracking-widest text-amber-200"><span>ELAKALENS</span><span className="rounded-full bg-[#B45309] px-1.5 text-white bn-text">{cleanBadge}</span></div>
+            <div className="mt-1 flex items-start gap-1.5">
+              <div className="min-w-0 flex-1 [&>div]:line-clamp-3 [&>div]:text-[10px]">{hl}</div>
+              <svg viewBox="0 0 80 86" className="w-[54px] shrink-0">
+                <path d="M28 22 q-7-10 0-18 M44 22 q7-10 0-18" stroke="rgba(255,247,237,0.8)" strokeWidth="3.5" fill="none" strokeLinecap="round" />
+                <path d="M12 30 H62 Q60 62 46 66 H28 Q14 62 12 30 Z" fill="#FFF7ED" />
+                <ellipse cx="37" cy="31" rx="24" ry="4" fill="#B45309" />
+                <path d="M62 38 a11 11 0 1 1 0 18" fill="none" stroke="#FFF7ED" strokeWidth="5" />
+                <rect x="15" y="44" width="44" height="5" fill="#C2185B" />
+                <ellipse cx="37" cy="74" rx="32" ry="5" fill="#FDE68A" />
+              </svg>
+            </div>
+            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-[#120702] px-4 pb-1 pt-2 text-[15px] leading-none"><span>🧑</span><span className="rounded border border-amber-500 bg-[#78350F] px-1.5 py-0.5 text-[6.5px] font-extrabold text-amber-200 bn-text">চা · আড্ডা · গল্প</span><span>🧑</span></div>
+          </div>
+        );
       default:
         return null;
     }
