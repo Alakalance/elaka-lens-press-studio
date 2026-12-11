@@ -39,6 +39,7 @@ import { renderRedo6 } from './canvasRedo6';
 import { renderRedo7 } from './canvasRedo7';
 import { renderRedo8 } from './canvasRedo8';
 import { renderRedo9 } from './canvasRedo9';
+import { renderRedo10 } from './canvasRedo10';
 import { renderProTemplateA } from './canvasTemplatesProA';
 import { renderProTemplateB } from './canvasTemplatesProB';
 import type { InteractiveBox, StudioState } from '../types/studio';
@@ -162,13 +163,17 @@ export function renderPressCanvas(
   // Redo batch 4 bespoke layouts (keyed on exact designVariant; dispatched
   // ahead of the template chain because some seeds sit on classic renderers
   // the chain special-cases, e.g. quote_column).
-  const redo9 = renderRedo9(ctx, rc);
-  const redo8 = redo9 ? null : renderRedo8(ctx, rc);
-  const redo7 = redo8 || redo9 ? null : renderRedo7(ctx, rc);
-  const redo6 = redo7 || redo8 || redo9 ? null : renderRedo6(ctx, rc);
-  const redo5 = redo6 || redo7 || redo8 || redo9 ? null : renderRedo5(ctx, rc);
-  const redo4 = redo5 || redo6 || redo7 || redo8 || redo9 ? null : renderRedo4(ctx, rc);
-  if (redo9) {
+  const redo10 = renderRedo10(ctx, rc);
+  const redo9 = redo10 ? null : renderRedo9(ctx, rc);
+  const redo8 = redo9 || redo10 ? null : renderRedo8(ctx, rc);
+  const redo7 = redo8 || redo9 || redo10 ? null : renderRedo7(ctx, rc);
+  const redo6 = redo7 || redo8 || redo9 || redo10 ? null : renderRedo6(ctx, rc);
+  const redo5 = redo6 || redo7 || redo8 || redo9 || redo10 ? null : renderRedo5(ctx, rc);
+  const redo4 = redo5 || redo6 || redo7 || redo8 || redo9 || redo10 ? null : renderRedo4(ctx, rc);
+  if (redo10) {
+    photoRect = redo10.photoRect;
+    seamY = redo10.seamY;
+  } else if (redo9) {
     photoRect = redo9.photoRect;
     seamY = redo9.seamY;
   } else if (redo8) {
