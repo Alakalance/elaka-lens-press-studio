@@ -36,6 +36,7 @@ import { renderNewsroomEngine } from './canvasNewsroomEngines';
 import { renderRedo4 } from './canvasRedo4';
 import { renderRedo5 } from './canvasRedo5';
 import { renderRedo6 } from './canvasRedo6';
+import { renderRedo7 } from './canvasRedo7';
 import { renderProTemplateA } from './canvasTemplatesProA';
 import { renderProTemplateB } from './canvasTemplatesProB';
 import type { InteractiveBox, StudioState } from '../types/studio';
@@ -159,10 +160,14 @@ export function renderPressCanvas(
   // Redo batch 4 bespoke layouts (keyed on exact designVariant; dispatched
   // ahead of the template chain because some seeds sit on classic renderers
   // the chain special-cases, e.g. quote_column).
-  const redo6 = renderRedo6(ctx, rc);
-  const redo5 = redo6 ? null : renderRedo5(ctx, rc);
-  const redo4 = redo5 || redo6 ? null : renderRedo4(ctx, rc);
-  if (redo6) {
+  const redo7 = renderRedo7(ctx, rc);
+  const redo6 = redo7 ? null : renderRedo6(ctx, rc);
+  const redo5 = redo6 || redo7 ? null : renderRedo5(ctx, rc);
+  const redo4 = redo5 || redo6 || redo7 ? null : renderRedo4(ctx, rc);
+  if (redo7) {
+    photoRect = redo7.photoRect;
+    seamY = redo7.seamY;
+  } else if (redo6) {
     photoRect = redo6.photoRect;
     seamY = redo6.seamY;
   } else if (redo5) {

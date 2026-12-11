@@ -1242,6 +1242,206 @@ export const TemplateMiniPreview: React.FC<TemplateMiniPreviewProps> = ({
             </div>
           </div>
         );
+
+      case 'redo7_neon':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 bg-[#0B0714] px-2.5 pt-2 text-center">
+            <div className="flex justify-between text-[6.5px] font-extrabold tracking-widest text-cyan-200"><span>ELAKALENS</span><span className="text-pink-300 bn-text">{cleanBadge}</span></div>
+            <div className="mx-1 mt-2 rounded-xl border-2 border-cyan-300 px-2 py-2 shadow-[0_0_14px_rgba(34,211,238,0.8)]">
+              <div className="text-[#F0FDFF] [&>div]:text-[11px]" style={{ textShadow: '0 0 8px rgba(34,211,238,0.95)' }}>{hl}</div>
+              <div className="mt-1 truncate text-[6.5px] font-bold text-cyan-100/90 bn-text">{sampleSubhead}</div>
+            </div>
+            <div className="mt-2 flex justify-center gap-2 text-[11px]"><span className="text-yellow-300">★</span><span className="text-cyan-300">♪</span><span className="text-pink-400">♥</span><span className="text-indigo-300">☾</span></div>
+            <div className="mx-3 mt-1.5 h-6 rounded border border-pink-500 shadow-[0_0_12px_rgba(232,72,196,0.7)]" style={{ background: 'linear-gradient(180deg,#1A1220,#3A1420)' }} />
+          </div>
+        );
+      case 'redo7_blueprint':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 bg-[#123E6E] px-2.5 pt-2 text-sky-50" style={{ backgroundImage: 'linear-gradient(rgba(191,219,254,0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(191,219,254,0.16) 1px, transparent 1px)', backgroundSize: '12px 12px' }}>
+            <div className="flex justify-between text-[6.5px] font-extrabold tracking-widest"><span>ELAKALENS</span><span className="text-sky-200/80">DWG EL-07</span></div>
+            <div className="mt-1">{hl}</div>
+            <svg viewBox="0 0 200 64" className="mt-1.5 w-full">
+              <g stroke="#E0F2FE" strokeWidth="1.6" fill="none">
+                <path d="M6 48 H194 M6 56 H194" />
+                <path d="M62 58 V10 M74 58 V10 M126 58 V10 M138 58 V10" />
+                <path d="M6 46 Q34 16 68 10 Q100 40 132 10 Q166 16 194 46" />
+                <path d="M84 30 V48 M100 36 V48 M116 30 V48" strokeWidth="0.8" />
+              </g>
+              <path d="M6 62 H194" stroke="#FDE047" strokeWidth="1" />
+            </svg>
+            <div className="mt-0.5 space-y-0.5 border border-sky-100/50 px-1.5 py-1">
+              {rows.map((r, i) => (
+                <div key={i} className="flex justify-between text-[6.5px] font-bold"><span className="truncate text-sky-200 bn-text">{r.label}</span><span className="bn-text">{r.value}</span></div>
+              ))}
+            </div>
+          </div>
+        );
+      case 'redo7_cutout':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 bg-[#D9C6A3] px-2.5 pt-2">
+            <div className="flex justify-between text-[6.5px] font-extrabold tracking-widest text-[#6B4E2A]"><span>ELAKALENS</span><span className="-rotate-2 bg-[#C2410C] px-1.5 py-px text-white bn-text">{cleanBadge}</span></div>
+            <div className="mt-2 flex flex-wrap gap-1">
+              {titlePreview.split(' ').slice(0, 6).map((w, i) => (
+                <span key={i} className="px-1.5 py-0.5 text-[9px] font-extrabold shadow bn-text" style={{ backgroundColor: ['#FFFDF4', '#1F2937', '#FDE68A', '#FECACA', '#BFDBFE', '#BBF7D0'][i], color: ['#1F2937', '#FDE68A', '#7C2D12', '#7F1D1D', '#1E3A8A', '#14532D'][i], transform: `rotate(${[-2, 1.5, -1, 2, -1.5, 1][i]}deg)` }}>{w}</span>
+              ))}
+            </div>
+            <div className="mx-auto mt-2.5 w-[72%] -rotate-1 bg-white p-1 pb-2.5 shadow">
+              <div className="h-10" style={{ background: 'linear-gradient(180deg,#C9A877,#5E4630)' }} />
+            </div>
+            <div className="mt-1 truncate text-center text-[6.5px] font-bold text-[#6B4E2A] bn-text">{sampleSubhead}</div>
+          </div>
+        );
+      case 'redo7_watercolor':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 bg-[#FBF6EC] px-2.5 pt-2 text-center text-[#3E3A34]">
+            <div className="pointer-events-none absolute -left-4 -top-4 h-20 w-20 rounded-full bg-teal-300/40 blur-md" />
+            <div className="pointer-events-none absolute -right-3 top-8 h-16 w-16 rounded-full bg-rose-300/40 blur-md" />
+            <div className="pointer-events-none absolute bottom-2 left-6 h-16 w-16 rounded-full bg-amber-300/40 blur-md" />
+            <div className="relative flex justify-between text-[6.5px] font-extrabold tracking-widest text-[#7A6A55]"><span>ELAKALENS</span><span className="bn-text">— {cleanBadge} —</span></div>
+            <div className="relative mx-2 mt-2">{hl}</div>
+            <svg viewBox="0 0 200 74" className="relative mx-auto mt-1 w-[78%]">
+              <path d="M100 4 Q132 34 124 52 L100 52 Z" fill="#FFFDF4" stroke="#7A6A55" />
+              <path d="M96 12 Q66 36 74 52 L96 52 Z" fill="rgba(226,150,140,0.6)" />
+              <path d="M44 56 Q100 76 156 56 L138 68 Q100 80 62 68 Z" fill="#8A5A3B" />
+              <path d="M20 72 q12-8 24 0 q12 8 24 0 M132 72 q12-8 24 0 q12 8 24 0" stroke="#4A8296" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+            </svg>
+          </div>
+        );
+      case 'redo7_swiss':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 bg-white px-2.5 pt-2 text-[#111111]">
+            <div className="flex items-start gap-2">
+              <div className="bg-[#E2001A] px-1.5 py-1 text-[8px] font-black leading-none text-white">ELAKA<br />LENS</div>
+              <div className="text-[6.5px] font-bold leading-tight"><span className="bn-text">{cleanBadge}</span><br /><span className="text-[#E2001A]">TECH SPECS</span></div>
+            </div>
+            <div className="mt-1.5 border-t-[3px] border-black pt-1 [&>div]:text-[12px]">{hl}</div>
+            <div className="mt-1.5 flex gap-2">
+              <div className="min-w-0 flex-1 space-y-1">
+                {rows.map((r, i) => (
+                  <div key={i} className="flex items-baseline gap-1 border-t border-black pt-0.5 text-[6.5px] font-bold"><span className="font-black text-[#E2001A]">0{i + 1}</span><span className="truncate bn-text">{r.label}</span><span className="ml-auto shrink-0 bn-text">{r.value}</span></div>
+                ))}
+              </div>
+              <div className="h-14 w-12 shrink-0 border-b-4 border-[#E2001A]" style={{ background: 'linear-gradient(180deg,#93AEC2,#5E7350)' }} />
+            </div>
+          </div>
+        );
+      case 'redo7_gold':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 bg-[#12100C] px-3 pt-2.5 text-center">
+            <div className="pointer-events-none absolute inset-1.5 border border-[#C9A227]/80" />
+            <div className="pointer-events-none absolute inset-2.5 border border-[#C9A227]/40" />
+            <div className="relative flex justify-between text-[6.5px] font-extrabold tracking-widest text-[#E8C974]"><span>ELAKALENS</span><span className="bn-text">{cleanBadge}</span></div>
+            <div className="relative mx-auto mt-2 flex h-7 w-7 rotate-45 items-center justify-center border border-[#E8C974]"><span className="-rotate-45 text-[10px] font-extrabold text-[#E8C974] bn-text">এ</span></div>
+            <div className="relative mx-2 mt-2 text-[#E8C974]">{hl}</div>
+            <div className="relative mx-auto mt-2 flex w-3/5 items-center gap-1.5"><span className="h-px flex-1 bg-[#C9A227]/70" /><span className="h-1.5 w-1.5 rotate-45 bg-[#E8C974]" /><span className="h-px flex-1 bg-[#C9A227]/70" /></div>
+            <div className="relative mt-1.5 truncate text-[6.5px] font-bold text-[#F5ECD6]/90 bn-text">{sampleSubhead}</div>
+          </div>
+        );
+      case 'redo7_sticker':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 bg-[#5B21B6] px-2.5 pt-2" style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.16) 2px, transparent 2.5px)', backgroundSize: '13px 13px' }}>
+            <div className="flex justify-between text-[6.5px] font-extrabold tracking-widest text-white"><span>ELAKALENS</span><span className="flex h-9 w-9 rotate-12 items-center justify-center rounded-full bg-[#FACC15] text-center text-[5.5px] font-black leading-tight text-[#713F12] ring-4 ring-white bn-text">{cleanBadge}</span></div>
+            <div className="mt-1 flex flex-wrap gap-1.5">
+              {titlePreview.split(' ').slice(0, 6).map((w, i) => (
+                <span key={i} className="rounded-lg px-1.5 py-0.5 text-[9px] font-extrabold shadow ring-[3px] ring-white bn-text" style={{ backgroundColor: ['#FFFFFF', '#FACC15', '#22D3EE', '#F472B6', '#A3E635', '#FB923C'][i], color: ['#3B0764', '#713F12', '#164E63', '#500724', '#1A2E05', '#431407'][i], transform: `rotate(${[-3, 2, -2, 3, -1, 2][i]}deg)` }}>{w}</span>
+              ))}
+            </div>
+            <div className="mx-auto mt-2.5 w-fit max-w-full truncate rounded-full bg-[#111827] px-2.5 py-1 text-[6.5px] font-extrabold text-[#FDE68A] ring-[3px] ring-white bn-text">{sampleSubhead}</div>
+            <div className="mt-2 flex items-end justify-between px-1"><span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FACC15] text-[13px] ring-4 ring-white">☺</span><span className="text-[20px] leading-none text-pink-400" style={{ WebkitTextStroke: '2px white' }}>♥</span></div>
+          </div>
+        );
+      case 'redo7_pressid':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 bg-[#334155] px-3 pt-0.5">
+            <div className="mx-auto h-2 w-16 border-x-[10px] border-[#0F766E]" />
+            <div className="overflow-hidden rounded-lg bg-white shadow">
+              <div className="flex items-center justify-between bg-[#0F766E] px-2 py-1"><span className="text-[6px] font-extrabold tracking-widest text-white">ELAKALENS</span><span className="text-[10px] font-black text-white">PRESS</span></div>
+              <div className="flex gap-1.5 p-1.5">
+                <div className="h-9 w-9 shrink-0 rounded border-2 border-[#0F766E]" style={{ background: 'linear-gradient(180deg,#8FA8B8,#4A3826)' }} />
+                <div className="min-w-0 flex-1 space-y-0.5">
+                  {rows.map((r, i) => (
+                    <div key={i} className="border-b border-teal-700/25 pb-0.5"><div className="text-[5.5px] font-bold text-teal-700 bn-text">{r.label}</div><div className="truncate text-[7px] font-extrabold text-slate-900 bn-text">{r.value}</div></div>
+                  ))}
+                </div>
+              </div>
+              <div className="flex items-end justify-between px-2 pb-1.5">
+                <div className="flex h-4 items-stretch gap-px">{[2,1,3,1,2,1,1,3,2,1,2,3].map((w, i) => (<span key={i} className="bg-slate-900" style={{ width: w }} />))}</div>
+                <span className="flex h-6 w-6 items-center justify-center rounded-full text-[8px] font-black text-slate-800 bn-text" style={{ background: 'conic-gradient(#F9A8D4,#93C5FD,#6EE7B7,#FDE68A,#F9A8D4)' }}>এ</span>
+              </div>
+            </div>
+          </div>
+        );
+      case 'redo7_pricetags':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 bg-[#FFF7E8]">
+            <div className="h-4" style={{ background: 'repeating-linear-gradient(90deg,#C0392B 0 18px,#FFF7E8 18px 36px)' }} />
+            <div className="px-2.5 pt-1.5">
+              <div className="rounded-md bg-[#7C3F21] px-2 py-1.5 text-center text-[#FFF7E8] shadow">
+                <span className="rounded-full bg-[#F59E0B] px-1.5 py-px text-[6px] font-black text-[#451A03] bn-text">{cleanBadge}</span>
+                <div className="mt-0.5 [&>div]:line-clamp-1 [&>div]:text-[10px]">{hl}</div>
+              </div>
+              <div className="mt-1 flex justify-center gap-1.5">
+                {rows.map((r, i) => (
+                  <div key={i} className="w-[31%] text-center" style={{ transform: `rotate(${[-3, 1.5, 3.5][i]}deg)` }}>
+                    <div className="mx-auto h-3 w-px bg-[#7C3F21]" />
+                    <div className="px-1 pb-1.5 pt-2 shadow" style={{ backgroundColor: ['#FDE68A', '#FECACA', '#BBF7D0'][i], clipPath: 'polygon(50% 0, 100% 14%, 100% 100%, 0 100%, 0 14%)' }}>
+                      <div className="truncate text-[6px] font-extrabold text-[#713F12] bn-text">{r.label}</div>
+                      <div className="truncate text-[9px] font-black text-[#B91C1C] bn-text">{r.value}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        );
+      case 'redo7_calendar':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 bg-[#3E5750] px-4 pt-2">
+            <div className="relative rounded-sm bg-[#FFFDF6] shadow">
+              <div className="absolute -top-1.5 left-0 right-0 flex justify-around">{[0,1,2,3,4,5,6].map((i) => (<span key={i} className="h-3 w-3 rounded-full border-[3px] border-slate-400 border-b-transparent" />))}</div>
+              <div className="bg-[#B91C1C] py-1 text-center text-[9px] font-black text-white bn-text">{cleanBadge}</div>
+              <div className="text-center text-[44px] font-black leading-none text-slate-800 bn-text">১১</div>
+              <div className="px-2 text-center [&>div]:line-clamp-1 [&>div]:text-[9px] text-slate-800">{hl}</div>
+              <div className="space-y-0.5 px-2.5 py-1.5">
+                {rows.slice(0, 2).map((r, i) => (
+                  <div key={i} className="flex justify-between text-[6.5px] font-bold text-slate-700"><span className="truncate bn-text">▸ {r.label}</span><span className="font-black text-[#B91C1C] bn-text">{r.value}</span></div>
+                ))}
+              </div>
+            </div>
+          </div>
+        );
+      case 'redo7_letter':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 bg-[#4A3626] px-3 pt-2">
+            <div className="relative -rotate-1 bg-[#FDF8EA] px-2.5 py-1.5 shadow" style={{ backgroundImage: 'repeating-linear-gradient(180deg, transparent 0 13px, rgba(96,140,180,0.35) 13px 14px)' }}>
+              <div className="flex justify-between text-[6px] font-extrabold tracking-widest text-[#8A6D4A]"><span className="bn-text">{cleanBadge}</span><span>ELAKALENS</span></div>
+              <div className="mt-0.5 text-[9px] font-bold text-[#5B4232] bn-text">প্রিয় পাঠক,</div>
+              <div className="ml-2 [&>div]:text-[10px] text-[#33302A]">{hl}</div>
+              <div className="mt-1 flex items-end justify-between">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#A93226] text-[9px] font-black text-[#FFE6D6] bn-text">এ</span>
+                <span className="text-[8px] font-bold italic text-slate-600 bn-text">ইতি, ———</span>
+              </div>
+            </div>
+            <div className="mx-2 -mt-1 h-4 rotate-2 bg-[#EAD9B8] shadow" />
+          </div>
+        );
+      case 'redo7_stage':
+        return (
+          <div className="relative z-10 min-h-0 flex-1 overflow-hidden -mx-3 -mt-3 bg-[#14060C] px-2.5 pt-2 text-center">
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-7" style={{ background: 'repeating-linear-gradient(90deg,#4A0E1E 0 6px,#8E1B34 6px 12px)' }} />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-7" style={{ background: 'repeating-linear-gradient(90deg,#8E1B34 0 6px,#4A0E1E 6px 12px)' }} />
+            <div className="relative flex justify-center gap-1.5 text-[8px] text-yellow-300">{'●●●●●●●'.split('').map((c, i) => (<span key={i} style={{ opacity: i % 2 ? 0.55 : 1 }}>{c}</span>))}</div>
+            <span className="relative mt-1 inline-block rounded-full bg-[#8E1B34] px-2 py-px text-[6.5px] font-black text-rose-100 bn-text">{cleanBadge}</span>
+            <div className="relative mx-5 mt-1 text-[#FFF7E0]">{hl}</div>
+            <svg viewBox="0 0 120 62" className="relative mx-auto mt-1 w-[62%]">
+              <polygon points="48,0 72,0 104,62 16,62" fill="rgba(255,240,200,0.20)" />
+              <circle cx="60" cy="34" r="9" fill="#0A0408" />
+              <path d="M42 62 Q44 42 60 42 Q76 42 78 62 Z" fill="#0A0408" />
+              <path d="M88 62 L86 30" stroke="#0A0408" strokeWidth="3" />
+              <ellipse cx="60" cy="60" rx="42" ry="5" fill="rgba(255,236,190,0.4)" />
+            </svg>
+          </div>
+        );
       default:
         return null;
     }
