@@ -108,6 +108,12 @@ function mergeConfigIntoState(prev: StudioState, cfg: Record<string, unknown>): 
   }
   getTextElementStyle(next, 'breakingBadge');
   next.deletedElements = Array.isArray(next.deletedElements) ? next.deletedElements : [];
+  // Self-heal the stranded legacy state (section ON + sponsor element
+  // deleted): the visible toggle wins, so the bar comes back on load
+  // instead of staying hidden behind an ON switch.
+  if (next.sponsorEnabled) {
+    next.deletedElements = next.deletedElements.filter((k) => k !== 'sponsor');
+  }
   next.elementOffsets =
     next.elementOffsets && typeof next.elementOffsets === 'object' ? next.elementOffsets : {};
   next.customElements = Array.isArray(next.customElements) ? next.customElements : [];
@@ -327,7 +333,16 @@ export default function App() {
     if (patch.template !== undefined) {
       setActiveCatalogPresetId(null);
     }
-    setState((prev) => ({ ...prev, ...patch }));
+    setState((prev) => {
+      const next = { ...prev, ...patch };
+      // Turning the sponsor section on must also undo an earlier canvas
+      // delete of the sponsor element; otherwise the toggle reads ON and
+      // the sponsor sits in the list, yet no bar is ever drawn.
+      if (patch.sponsorEnabled === true) {
+        next.deletedElements = (next.deletedElements || []).filter((k) => k !== 'sponsor');
+      }
+      return next;
+    });
   }, []);
 
   const persistSponsors = useCallback((sponsors: SponsorItem[]) => {
@@ -610,6 +625,7 @@ export default function App() {
       showFooterCta: true,
       showQr: true,
       showLogo: true,
+      sponsorEnabled: true,
       showTemplateChrome: true,
     }));
     showToast('সব বাদ দেওয়া অংশ আবার কার্ডে ফিরিয়ে আনা হয়েছে।');
@@ -1689,7 +1705,15 @@ export default function App() {
 
   /* ---- Sponsor CRUD ---- */
   const handleSelectSponsor = useCallback((id: string) => {
-    setState((prev) => ({ ...prev, selectedSponsorId: id, sponsorMode: 'fixed' }));
+    setState((prev) => ({
+      ...prev,
+      selectedSponsorId: id,
+      sponsorMode: 'fixed',
+      // Picking a sponsor from the list means "show this one": enable the
+      // section and undo any earlier canvas delete of the sponsor element.
+      sponsorEnabled: true,
+      deletedElements: (prev.deletedElements || []).filter((k) => k !== 'sponsor'),
+    }));
   }, []);
 
   const handleDeleteSponsor = useCallback(
@@ -1720,6 +1744,12 @@ export default function App() {
           ...prev,
           sponsors: nextSponsors,
           selectedSponsorId: item.id,
+          // Saving a sponsor applies it to the card (as the toast says):
+          // enable the section, pin this sponsor, and undo any earlier
+          // canvas delete so the bar actually appears/updates.
+          sponsorEnabled: true,
+          sponsorMode: 'fixed',
+          deletedElements: (prev.deletedElements || []).filter((k) => k !== 'sponsor'),
         };
       });
       showToast('স্পন্সর সেভ ও কার্ডে প্রয়োগ করা হয়েছে।');
@@ -1733,6 +1763,8 @@ export default function App() {
       return {
         ...prev,
         rotateIndex: nextIdx,
+        sponsorEnabled: true,
+        deletedElements: (prev.deletedElements || []).filter((k) => k !== 'sponsor'),
         selectedSponsorId:
           prev.sponsorMode === 'fixed' && prev.sponsors.length
             ? prev.sponsors[nextIdx].id
@@ -2035,11 +2067,19 @@ export default function App() {
     (preset: CatalogTemplatePreset, openEditor: boolean) => {
       setActiveCatalogPresetId(preset.id);
       setPreviewPreset(null);
-      setState((prev) => ({
-        ...applyCatalogPresetToState(prev, preset),
-        customWidth: null,
-        customHeight: null,
-      }));
+      setState((prev) => {
+        const applied = applyCatalogPresetToState(prev, preset);
+        return {
+          ...applied,
+          // A template that carries a sponsor bar must show it even if the
+          // sponsor element was deleted on a previous card.
+          deletedElements: preset.showSponsor
+            ? (applied.deletedElements || []).filter((k) => k !== 'sponsor')
+            : applied.deletedElements,
+          customWidth: null,
+          customHeight: null,
+        };
+      });
       if (openEditor) {
         setActiveView('editor');
         window.scrollTo({ top: 0 });
@@ -2064,6 +2104,9 @@ export default function App() {
           overrides.highlightColor.toUpperCase() !== preset.palette.highlight.toUpperCase();
         return {
           ...applied,
+          deletedElements: preset.showSponsor
+            ? (applied.deletedElements || []).filter((k) => k !== 'sponsor')
+            : applied.deletedElements,
           aspectRatio: overrides.aspectRatio,
           customWidth: overrides.width,
           customHeight: overrides.height,

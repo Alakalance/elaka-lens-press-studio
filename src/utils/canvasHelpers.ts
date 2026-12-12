@@ -355,6 +355,11 @@ export function isSponsorExpired(sp: SponsorItem | null | undefined): boolean {
 
 export function resolveActiveSponsor(state: StudioState): SponsorItem | null {
   if (!state.sponsorEnabled || !state.sponsors.length) return null;
+  // A canvas-deleted sponsor is not active: without this, legacy states
+  // (enabled + deleted) reserved blank bar space that never drew.
+  if (Array.isArray(state.deletedElements) && state.deletedElements.includes('sponsor')) {
+    return null;
+  }
   const valid = state.sponsors.filter((s) => !isSponsorExpired(s));
   if (!valid.length) return null;
 
