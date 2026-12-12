@@ -293,6 +293,16 @@ export interface StudioState {
   textAlign: TextAlign;
   highlightStyle: HighlightStyle;
   customFonts: FontDef[];
+  /** User headline/subhead style overrides (থিম ও ফন্ট tab). null / scale 1
+      means "টেমপ্লেটের নিজের" — the design renders exactly as drawn.
+      Applying a template preset never wipes these; ডিফল্ট resets them. */
+  headlineFontOverride: string | null;
+  headlineSizeScale: number;
+  headlineColorOverride: string | null;
+  highlightColorOverride: string | null;
+  subheadFontOverride: string | null;
+  subheadSizeScale: number;
+  subheadColorOverride: string | null;
   activeTextElement: TextElementKey;
   designFontTarget: TextElementKey | 'all';
   textEditMode: boolean;
@@ -414,6 +424,14 @@ export interface StudioState {
   sponsorCtaUseCustomColor: boolean;
   sponsorCtaCustomBg: string;
   sponsorCtaCustomText: string;
+  /** Sponsor bar text styling (স্পন্সর tab, "স্পন্সর লেখার স্টাইল").
+      null / scale 1 = the bar's designed default look. */
+  sponsorNameFont: string | null;
+  sponsorNameScale: number;
+  sponsorNameColor: string | null;
+  sponsorTaglineScale: number;
+  sponsorTaglineColor: string | null;
+  sponsorBarBg: string | null;
   sponsors: SponsorItem[];
   selectedSponsorId: string | null;
   rotateIndex: number;

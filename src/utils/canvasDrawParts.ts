@@ -1,5 +1,6 @@
 import {
   buildCanvasFontString,
+  buildStyledFontString,
   getActivePaletteMeta,
   getElOffset,
   getResolvedAlign,
@@ -1568,15 +1569,20 @@ export function drawEditorialTypography(
 
   const hlSt = getTextElementStyle(effState, 'headline');
   const subSt = getTextElementStyle(effState, 'subhead');
+  // User style overrides (থিম ও ফন্ট tab) win over the design's own colours;
+  // unset (null) keeps the designed look exactly as before.
   const baseTextColor =
-    hlSt.color && hlSt.color !== 'auto'
+    s.headlineColorOverride ||
+    (hlSt.color && hlSt.color !== 'auto'
       ? hlSt.color
       : s.proCleanBgMode
         ? effState.textColor
-        : overrideTextColor || effState.textColor;
-  const hlColor = s.proCleanBgMode
-    ? effState.highlightColor
-    : overrideHighlightColor || effState.highlightColor;
+        : overrideTextColor || effState.textColor);
+  const hlColor =
+    s.highlightColorOverride ||
+    (s.proCleanBgMode
+      ? effState.highlightColor
+      : overrideHighlightColor || effState.highlightColor);
   const tokens = showHl ? tokenizeHeadline(effState.headline) : [];
   const subText = showSub
     ? (overrideSubhead !== undefined ? overrideSubhead : effState.subhead || '').trim()
@@ -1590,11 +1596,19 @@ export function drawEditorialTypography(
       : 0;
   const textAreaW = Math.max(180, maxW - sideReserve);
 
-  let fs = Number(hlSt.size) || Number(effState.fontSize) || 58;
+  const hlScale = Math.max(0.8, Math.min(1.3, Number(s.headlineSizeScale) || 1));
+  const subScale = Math.max(0.7, Math.min(1.5, Number(s.subheadSizeScale) || 1));
+  let fs = Math.max(
+    20,
+    Math.round((Number(hlSt.size) || Number(effState.fontSize) || 58) * hlScale)
+  );
   let lines: ReturnType<typeof wrapTokens> = [];
   let lh = fs * (Number(effState.lineHeight) || 1.28);
-  const subFs = Math.max(14, Math.min(44, Number(subSt.size) || 23));
-  const subFontStr = buildCanvasFontString(effState, 'subhead', subFs);
+  const subFs = Math.max(
+    12,
+    Math.min(54, Math.round(Math.max(14, Math.min(44, Number(subSt.size) || 23)) * subScale))
+  );
+  const subFontStr = buildStyledFontString(effState, 'subhead', subFs, s.subheadFontOverride);
   ctx.font = subFontStr;
   const subLines = subText ? wrapPlainLines(ctx, subText, textAreaW).slice(0, 2) : [];
   const subLh = Math.round(subFs * 1.38);
@@ -1602,17 +1616,21 @@ export function drawEditorialTypography(
   const subBlockH = subLines.length ? subLines.length * subLh + subGap : 0;
 
   if (showHl && tokens.length) {
+    // Scaling the headline up grants proportionally more height budget, so
+    // the control visibly works instead of the fit loop shrinking it back;
+    // at scale 1 the budget is exactly the design's zone, as before.
+    const fitBudget = maxH * Math.max(1, hlScale, Math.min(1.3, subScale));
     while (fs >= 24) {
-      ctx.font = buildCanvasFontString(effState, 'headline', fs);
+      ctx.font = buildStyledFontString(effState, 'headline', fs, s.headlineFontOverride);
       lh = fs * (Number(effState.lineHeight) || 1.28);
       lines = wrapTokens(ctx, tokens, textAreaW);
-      if (lines.length * lh + subBlockH <= maxH) break;
+      if (lines.length * lh + subBlockH <= fitBudget) break;
       fs -= 2;
     }
   }
 
   ctx.save();
-  ctx.font = buildCanvasFontString(effState, 'headline', fs);
+  ctx.font = buildStyledFontString(effState, 'headline', fs, s.headlineFontOverride);
   const lineWidths = lines.map((ln) =>
     ln.reduce((acc, t) => acc + ctx.measureText(t.text).width, 0)
   );
@@ -1673,7 +1691,7 @@ export function drawEditorialTypography(
       drawHeadlineSideBar(ctx, effState, barX, hlStartY + 6, Math.max(30, headlineH - 12));
     }
 
-    ctx.font = buildCanvasFontString(effState, 'headline', fs);
+    ctx.font = buildStyledFontString(effState, 'headline', fs, s.headlineFontOverride);
     ctx.textBaseline = 'top';
     ctx.textAlign = 'left';
     lines.forEach((ln, idx) => {
@@ -1749,10 +1767,11 @@ export function drawEditorialTypography(
     ctx.font = subFontStr;
     ctx.textBaseline = 'top';
     const resolvedSubCol =
-      subSt.color && subSt.color !== 'auto'
+      s.subheadColorOverride ||
+      (subSt.color && subSt.color !== 'auto'
         ? subSt.color
         : (!s.proCleanBgMode && overrideSubColor) ||
-          (isLightBg ? 'rgba(20, 24, 28, 0.72)' : 'rgba(243, 244, 246, 0.76)');
+          (isLightBg ? 'rgba(20, 24, 28, 0.72)' : 'rgba(243, 244, 246, 0.76)'));
     ctx.fillStyle = resolvedSubCol;
     ctx.textAlign =
       effectiveAlign === 'center' ? 'center' : effectiveAlign === 'right' ? 'right' : 'left';
@@ -2338,8 +2357,11 @@ export function drawSponsorDock(
   const isAdStrip = isRedoStrip;
   const isDarkAdStrip =
     isAdStrip && !isLightBg && !(s.designVariant || '').startsWith('redo2_');
+  // User sponsor-text styling (স্পন্সর tab) wins over the designed strip;
+  // unset fields keep the bar exactly as designed.
   const stripBg =
-    spSt.shapeBg && spSt.shapeBg !== 'auto'
+    s.sponsorBarBg ||
+    (spSt.shapeBg && spSt.shapeBg !== 'auto'
       ? spSt.shapeBg
       : isDarkAdStrip
       ? '#211407'
@@ -2351,9 +2373,10 @@ export function drawSponsorDock(
         : '#14171C'
       : isLightBg
       ? pal.surface
-      : '#1D2025';
+      : '#1D2025');
   const stripText =
-    spSt.color && spSt.color !== 'auto'
+    s.sponsorNameColor ||
+    (spSt.color && spSt.color !== 'auto'
       ? spSt.color
       : isDarkAdStrip
       ? '#FFF3D6'
@@ -2361,14 +2384,16 @@ export function drawSponsorDock(
       ? '#2A1D08'
       : isLightBg
       ? '#141619'
-      : '#F3F1EC';
-  const stripSub = isDarkAdStrip
-    ? '#D8B98A'
-    : isAdStrip
-    ? '#7A6234'
-    : isLightBg
-    ? '#4A4E57'
-    : '#A9ADB5';
+      : '#F3F1EC');
+  const stripSub =
+    s.sponsorTaglineColor ||
+    (isDarkAdStrip
+      ? '#D8B98A'
+      : isAdStrip
+      ? '#7A6234'
+      : isLightBg
+      ? '#4A4E57'
+      : '#A9ADB5');
 
   ctx.fillStyle = stripBg;
   ctx.fillRect(dockX, y, dockW, h);
@@ -2504,9 +2529,14 @@ export function drawSponsorDock(
   const hasTagline = Boolean((sponsor.tagline || '').trim());
   const showPrefix = Boolean(s.sponsorShowPrefix);
   const baseSpSize = (Number(spSt.size) || 25) + (isRedoStrip ? 3 : 0);
-  const nameSize = h < 92 ? Math.min(22, baseSpSize) : baseSpSize;
-  const tagSize = h < 92 ? 15 : 18;
-  const nameFontStr = buildCanvasFontString(s, 'sponsor', nameSize);
+  const nameScale = Math.max(0.7, Math.min(1.5, Number(s.sponsorNameScale) || 1));
+  const tagScale = Math.max(0.7, Math.min(1.6, Number(s.sponsorTaglineScale) || 1));
+  const nameSize = Math.max(
+    12,
+    Math.min(48, Math.round((h < 92 ? Math.min(22, baseSpSize) : baseSpSize) * nameScale))
+  );
+  const tagSize = Math.max(11, Math.min(32, Math.round((h < 92 ? 15 : 18) * tagScale)));
+  const nameFontStr = buildStyledFontString(s, 'sponsor', nameSize, s.sponsorNameFont);
 
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';

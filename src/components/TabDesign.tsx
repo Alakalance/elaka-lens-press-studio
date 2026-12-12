@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { CUSTOM_LAYOUT_BOXES, PALETTES, TEMPLATES } from '../constants/library';
+import { CUSTOM_LAYOUT_BOXES, FONT_LIBRARY, PALETTES, TEMPLATES } from '../constants/library';
 import {
   getCategoryCounts,
   NEWSROOM_CATEGORIES,
@@ -7,6 +7,7 @@ import {
 } from '../constants/templateCatalog';
 import { getAllFonts, getTextElementStyle } from '../utils/canvasHelpers';
 import { CustomBoxThumbIcon, TemplateThumbIcon } from './StudioIcons';
+import { StyleColorControl, StyleFontPicker, StyleScaleSlider } from './StyleControls';
 import { TemplateMiniPreview } from './TemplateMiniPreview';
 import type {
   CardAlignOverride,
@@ -108,6 +109,16 @@ export const TabDesign: React.FC<TabDesignProps> = ({
   const targetStyle = getTextElementStyle(state, targetKey);
   const activeFontId = targetStyle.fontId || state.fontId;
   const targetFontSize = Number(targetStyle.size) || 58;
+
+  const bnFonts = FONT_LIBRARY.filter((f) => f.lang === 'bn').concat(state.customFonts || []);
+  const hasStyleOverride =
+    Boolean(state.headlineFontOverride) ||
+    (Number(state.headlineSizeScale) || 1) !== 1 ||
+    Boolean(state.headlineColorOverride) ||
+    Boolean(state.highlightColorOverride) ||
+    Boolean(state.subheadFontOverride) ||
+    (Number(state.subheadSizeScale) || 1) !== 1 ||
+    Boolean(state.subheadColorOverride);
 
   return (
     <div className="space-y-4">
@@ -645,6 +656,98 @@ export const TabDesign: React.FC<TabDesignProps> = ({
               </span>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* 2C2. HEADLINE / SUBHEAD FONT & STYLE OVERRIDES */}
+      <section className="rounded-2xl bg-panel border border-[#34B37A]/40 p-4 sm:p-5 space-y-3.5">
+        <div className="flex items-center justify-between gap-2 flex-wrap">
+          <h2 className="flex items-center gap-2 text-sm font-bold text-inkLight bn-text">
+            <svg
+              className="w-4 h-4 text-[#34B37A]"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
+            <span>শিরোনামের ফন্ট ও স্টাইল</span>
+          </h2>
+          {hasStyleOverride && (
+            <button
+              type="button"
+              onClick={() =>
+                onUpdateState({
+                  headlineFontOverride: null,
+                  headlineSizeScale: 1,
+                  headlineColorOverride: null,
+                  highlightColorOverride: null,
+                  subheadFontOverride: null,
+                  subheadSizeScale: 1,
+                  subheadColorOverride: null,
+                })
+              }
+              className="px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-hairline bg-desk text-inkMuted hover:text-inkLight cursor-pointer bn-text"
+            >
+              সব ডিফল্টে ফিরুন
+            </button>
+          )}
+        </div>
+        <p className="text-[11.5px] text-inkMuted bn-text">
+          নিজের মতো করে শিরোনাম সাজান — টেমপ্লেট বদলালেও আপনার পছন্দ থাকবে, ডিফল্ট দিলে ডিজাইনের
+          নিজের স্টাইল ফিরবে।
+        </p>
+
+        <StyleFontPicker
+          label="শিরোনামের ফন্ট"
+          value={state.headlineFontOverride}
+          defaultLabel="টেমপ্লেটের নিজের ফন্ট"
+          fonts={bnFonts}
+          onChange={(fontId) => onUpdateState({ headlineFontOverride: fontId })}
+        />
+        <StyleScaleSlider
+          label="শিরোনামের আকার"
+          value={state.headlineSizeScale}
+          minPct={80}
+          maxPct={130}
+          onChange={(scale) => onUpdateState({ headlineSizeScale: scale })}
+        />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <StyleColorControl
+            label="শিরোনামের রঙ"
+            value={state.headlineColorOverride}
+            onChange={(color) => onUpdateState({ headlineColorOverride: color })}
+          />
+          <StyleColorControl
+            label="হাইলাইট শব্দের রঙ"
+            value={state.highlightColorOverride}
+            onChange={(color) => onUpdateState({ highlightColorOverride: color })}
+          />
+        </div>
+
+        <div className="pt-3 border-t border-hairline space-y-3.5">
+          <span className="block text-xs font-bold text-inkLight bn-text">উপ-শিরোনাম</span>
+          <StyleFontPicker
+            label="উপ-শিরোনামের ফন্ট"
+            value={state.subheadFontOverride}
+            defaultLabel="টেমপ্লেটের নিজের ফন্ট"
+            fonts={bnFonts}
+            onChange={(fontId) => onUpdateState({ subheadFontOverride: fontId })}
+          />
+          <StyleScaleSlider
+            label="উপ-শিরোনামের আকার"
+            value={state.subheadSizeScale}
+            minPct={70}
+            maxPct={150}
+            onChange={(scale) => onUpdateState({ subheadSizeScale: scale })}
+          />
+          <StyleColorControl
+            label="উপ-শিরোনামের রঙ"
+            value={state.subheadColorOverride}
+            onChange={(color) => onUpdateState({ subheadColorOverride: color })}
+          />
         </div>
       </section>
 

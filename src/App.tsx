@@ -137,6 +137,31 @@ function mergeConfigIntoState(prev: StudioState, cfg: Record<string, unknown>): 
       ? null
       : Number(next.photoFrameRadiusOverride);
   next.insetPhotoScale = Number(next.insetPhotoScale) || 100;
+  // Style overrides: a config saved before these existed has no keys for
+  // them, so reset to design defaults instead of leaking the current
+  // card's overrides into the opened one.
+  const has = (k: string) => Object.prototype.hasOwnProperty.call(cfg, k);
+  if (!has('headlineFontOverride')) next.headlineFontOverride = null;
+  if (!has('headlineColorOverride')) next.headlineColorOverride = null;
+  if (!has('highlightColorOverride')) next.highlightColorOverride = null;
+  if (!has('subheadFontOverride')) next.subheadFontOverride = null;
+  if (!has('subheadColorOverride')) next.subheadColorOverride = null;
+  if (!has('sponsorNameFont')) next.sponsorNameFont = null;
+  if (!has('sponsorNameColor')) next.sponsorNameColor = null;
+  if (!has('sponsorTaglineColor')) next.sponsorTaglineColor = null;
+  if (!has('sponsorBarBg')) next.sponsorBarBg = null;
+  next.headlineSizeScale = has('headlineSizeScale')
+    ? Math.max(0.8, Math.min(1.3, Number(next.headlineSizeScale) || 1))
+    : 1;
+  next.subheadSizeScale = has('subheadSizeScale')
+    ? Math.max(0.7, Math.min(1.5, Number(next.subheadSizeScale) || 1))
+    : 1;
+  next.sponsorNameScale = has('sponsorNameScale')
+    ? Math.max(0.7, Math.min(1.5, Number(next.sponsorNameScale) || 1))
+    : 1;
+  next.sponsorTaglineScale = has('sponsorTaglineScale')
+    ? Math.max(0.7, Math.min(1.6, Number(next.sponsorTaglineScale) || 1))
+    : 1;
   return next;
 }
 

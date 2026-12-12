@@ -116,6 +116,13 @@ export function createInitialStudioState(): StudioState {
     textAlign: 'left',
     highlightStyle: 'color',
     customFonts: loadSavedCustomFonts(),
+    headlineFontOverride: null,
+    headlineSizeScale: 1,
+    headlineColorOverride: null,
+    highlightColorOverride: null,
+    subheadFontOverride: null,
+    subheadSizeScale: 1,
+    subheadColorOverride: null,
     activeTextElement: 'headline',
     designFontTarget: 'headline',
     textEditMode: false,
@@ -248,6 +255,12 @@ export function createInitialStudioState(): StudioState {
     sponsorCtaUseCustomColor: false,
     sponsorCtaCustomBg: '#C82333',
     sponsorCtaCustomText: '#FFFFFF',
+    sponsorNameFont: null,
+    sponsorNameScale: 1,
+    sponsorNameColor: null,
+    sponsorTaglineScale: 1,
+    sponsorTaglineColor: null,
+    sponsorBarBg: null,
     sponsors,
     selectedSponsorId: sponsors[0] ? sponsors[0].id : null,
     rotateIndex: 0,
@@ -304,6 +317,27 @@ export function buildCanvasFontString(state: StudioState, elKey: TextElementKey,
   const weightPart = st.bold ? '800' : '500';
   const fName = st.fontId || state.fontId || 'Hind Siliguri';
   return `${stylePart}${weightPart} ${sz}px "${fName}", "Hind Siliguri", Inter, sans-serif`;
+}
+
+/** Font string honouring a user font override (headline/subhead/sponsor
+    name). With no override this is byte-identical to buildCanvasFontString,
+    so untouched cards render exactly as designed. With an override the
+    weight comes from the font's own definition — display faces like Galada
+    or Tiro Bangla only ship one weight, and asking the canvas for 800 of
+    them gives smeared synthetic bold instead of the real letterforms. */
+export function buildStyledFontString(
+  state: StudioState,
+  elKey: TextElementKey,
+  size: number,
+  fontOverride: string | null | undefined
+): string {
+  if (!fontOverride) return buildCanvasFontString(state, elKey, size);
+  const st = getTextElementStyle(state, elKey);
+  const def = getAllFonts(state).find((f) => f.id === fontOverride);
+  const defWeight = def?.weight || 700;
+  const weight = st.bold ? defWeight : Math.min(500, defWeight);
+  const stylePart = st.italic ? 'italic ' : '';
+  return `${stylePart}${weight} ${size}px "${fontOverride}", "Hind Siliguri", Inter, sans-serif`;
 }
 
 export function getActivePaletteMeta(state: StudioState): PaletteDef {
@@ -552,6 +586,13 @@ export function buildExportableConfig(state: StudioState): Record<string, unknow
     lineHeight: state.lineHeight,
     textAlign: state.textAlign,
     highlightStyle: state.highlightStyle,
+    headlineFontOverride: state.headlineFontOverride ?? null,
+    headlineSizeScale: state.headlineSizeScale ?? 1,
+    headlineColorOverride: state.headlineColorOverride ?? null,
+    highlightColorOverride: state.highlightColorOverride ?? null,
+    subheadFontOverride: state.subheadFontOverride ?? null,
+    subheadSizeScale: state.subheadSizeScale ?? 1,
+    subheadColorOverride: state.subheadColorOverride ?? null,
     textStyles: state.textStyles,
     sideBarShow: state.sideBarShow,
     sideBarStyle: state.sideBarStyle,
@@ -636,6 +677,12 @@ export function buildExportableConfig(state: StudioState): Record<string, unknow
     sponsorCtaUseCustomColor: state.sponsorCtaUseCustomColor,
     sponsorCtaCustomBg: state.sponsorCtaCustomBg,
     sponsorCtaCustomText: state.sponsorCtaCustomText,
+    sponsorNameFont: state.sponsorNameFont ?? null,
+    sponsorNameScale: state.sponsorNameScale ?? 1,
+    sponsorNameColor: state.sponsorNameColor ?? null,
+    sponsorTaglineScale: state.sponsorTaglineScale ?? 1,
+    sponsorTaglineColor: state.sponsorTaglineColor ?? null,
+    sponsorBarBg: state.sponsorBarBg ?? null,
     breakingBadgeText: state.breakingBadgeText,
     sponsorPrefixText: state.sponsorPrefixText,
     showHeadline: state.showHeadline,
